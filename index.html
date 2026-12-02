@@ -133,16 +133,30 @@
 
 <section id="contact" class="wrap tight" aria-labelledby="contact-h">
   <div class="contact-card">
-    <div>
+    <div class="contact-intro">
       <h2 id="contact-h">Let’s talk</h2>
-      <p>Equipment, automation, or running routes around Cambridge.</p>
-      <p style="margin-top:.35rem">suntao19970818@gmail.com</p>
+      <p>Equipment, automation, or running routes around Cambridge. Leave a message here and it lands straight in my inbox.</p>
+      <p style="margin-top:.6rem">suntao19970818@gmail.com</p>
+      <div class="actions" style="margin-top:1.25rem">
+        <a class="btn solid" href="mailto:suntao19970818@gmail.com">Email me</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/tao-sun-93a10b215/">LinkedIn</a>
+        <a class="btn ghost" href="TaoSun_CV.pdf" download>Download CV (PDF)</a>
+      </div>
     </div>
-    <div class="actions">
-      <a class="btn solid" href="mailto:suntao19970818@gmail.com">Email me</a>
-      <a class="btn ghost" href="TaoSun_CV.pdf" download>Download CV (PDF)</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/tao-sun-93a10b215/">LinkedIn</a>
-    </div>
+    <form class="msg-form" id="msg-form" novalidate>
+      <input type="hidden" name="access_key" value="a75538f6-d8d8-4d3d-a2cc-4ab19e7eb6e3">
+      <input type="hidden" name="subject" value="New message from taotaosonne.co.uk">
+      <input type="hidden" name="from_name" value="taotaosonne.co.uk">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label for="f-name">Your name</label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100">
+      <label for="f-email">Your email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200">
+      <label for="f-msg">Message</label>
+      <textarea id="f-msg" name="message" rows="4" required maxlength="3000"></textarea>
+      <button class="btn solid" type="submit" id="f-send">Send message</button>
+      <p class="form-status" id="f-status" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 </main>
@@ -153,5 +167,24 @@
     <span>Cambridge, UK</span>
   </div>
 </footer>
+<script>
+{
+  const form=document.getElementById('msg-form'), status=document.getElementById('f-status'), btn=document.getElementById('f-send');
+  form.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const name=form.name.value.trim(), email=form.email.value.trim(), msg=form.message.value.trim();
+    if(!name||!msg||!/^\S+@\S+\.\S+$/.test(email)){status.textContent='Please fill in your name, a valid email and a message.';status.className='form-status err';return;}
+    btn.disabled=true; btn.textContent='Sending…'; status.textContent=''; status.className='form-status';
+    try{
+      const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+      const j=await r.json();
+      if(j.success){form.reset();status.textContent='Message sent. Thanks, I’ll get back to you soon.';status.className='form-status ok';}
+      else throw new Error(j.message||'Send failed');
+    }catch(err){status.textContent='The message didn’t go through. Please email me directly instead.';status.className='form-status err';}
+    finally{btn.disabled=false;btn.textContent='Send message';}
+  });
+}
+</script>
+<script data-goatcounter="https://taotaosonne.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
