@@ -330,4 +330,8 @@ footer .wrap{padding-block:1.75rem;display:flex;justify-content:space-between;ga
   .top nav a{padding:.4rem .6rem;font-size:.9rem}
   table.ba{font-size:.85rem}
   table.ba tbody th{white-space:normal}
+  .route svg,.places-map svg{min-width:0}
+  .route text{font-size:30px}
+  .route text .yr{display:none}
+  .places-map text{font-size:26px}
 }
