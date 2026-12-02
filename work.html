@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work, Tao Sun</title>
-<meta name="description" content="Tao Sun's work: fab and lab equipment, robotic lab automation, maintenance and calibration systems, and a rebuilt wafer-mapping microscope.">
+<meta name="description" content="Tao Sun's projects and experience: semiconductor fab equipment, lab robotics and automation, CMMS, instruments and process models.">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="sky">
+<div class="top-bar">
   <header class="wrap top">
     <a class="mark" href="index.html">Tao Sun</a>
     <nav aria-label="Main">
@@ -21,105 +21,224 @@
       <a href="index.html#contact">Contact</a>
     </nav>
   </header>
+</div>
+
+<div class="sky">
   <div class="wrap page-hero">
-    <h1>Work</h1>
-    <p>I look after equipment end to end: install, qualify, maintain, calibrate, fix, and when it’s worth it, redesign. Six years in genomics labs and a microLED fab, after a computer science degree at a military university.</p>
+    <div>
+      <h1>Work</h1>
+      <p>I look after equipment end to end: install, qualify, maintain, calibrate, fix, and when it’s worth it, redesign. Six years across genomics labs and a semiconductor fab, after a computer science degree at a military university.</p>
+    </div>
+    <nav class="jump" aria-label="On this page">
+      <a href="#autoom">AutoOM</a>
+      <a href="#cmms">CMMS</a>
+      <a href="#current">Current monitor</a>
+      <a href="#ml">Process ML</a>
+      <a href="#falcon">Falcon lines</a>
+      <a href="#robots">Lab robots</a>
+      <a href="#experience">Experience</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#education">Education</a>
+    </nav>
   </div>
 </div>
 
 <main id="main">
-<section class="dark" aria-labelledby="feat-h">
-  <div class="wrap">
-    <article class="feature">
-      <div>
-        <span class="tag">Featured project, 2026</span>
-        <h3 id="feat-h">A wafer-mapping microscope that runs by itself</h3>
-        <p>I inherited an automated reflectance microscope that couldn’t focus its own camera. I traced the faults (a serial timeout that only showed up in the packaged build, and about 300 steps of backlash in the focus gear), then rebuilt the controller, wrote the firmware and a new operator interface, and added a motorised fine-focus axis.</p>
-        <p>It now runs unattended on the production line, takes a spectrum and a photo at every point, and calculates film thickness from the spectra with an FFT.</p>
-        <div class="big">
-          <div><b>5–11 min</b><span>per wafer, down from about 37</span></div>
-          <div><b>&lt;20 min</b><span>full 200 mm wafer at 2 mm resolution</span></div>
-          <div><b>~£100</b><span>in hardware for the rebuild</span></div>
-        </div>
-      </div>
-      <div class="ba" role="table" aria-label="The microscope before and after the rebuild">
-        <div role="row" style="display:contents"><div class="h k" role="columnheader"><span class="skip">Aspect</span></div><div class="h" role="columnheader">Before</div><div class="h" role="columnheader">After</div></div>
-        <div role="row" style="display:contents"><div class="k" role="rowheader">Control</div><div role="cell">Three bare Arduinos</div><div role="cell">One enclosed board, my firmware</div></div>
-        <div role="row" style="display:contents"><div class="k" role="rowheader">Axes</div><div role="cell">3</div><div role="cell">4, with motorised fine focus</div></div>
-        <div role="row" style="display:contents"><div class="k" role="rowheader">Focus</div><div role="cell">Manual</div><div role="cell">Coarse and fine autofocus at every point</div></div>
-        <div role="row" style="display:contents"><div class="k" role="rowheader">Images</div><div role="cell">None</div><div role="cell">Photo and spectrum at every point</div></div>
-        <div role="row" style="display:contents"><div class="k" role="rowheader">Interface</div><div role="cell">Command line</div><div role="cell">Live GUI</div></div>
-        <div role="row" style="display:contents"><div class="k" role="rowheader">Safety</div><div role="cell">No upper limit sensor</div><div role="cell">Redundant anti-collision sensors</div></div>
-        <div role="row" style="display:contents"><div class="k" role="rowheader">Data</div><div role="cell">Local files</div><div role="cell">Straight into PostgreSQL</div></div>
-      </div>
-    </article>
+<section class="wrap" aria-labelledby="proj-h">
+  <div class="sec-head"><h2 id="proj-h">Projects</h2><p>Things I proposed, built or led, with the numbers that came out of them.</p></div>
 
-    <div style="margin-top:4rem">
-      <div class="sec-head"><h2>Toolkit</h2><p>What I bring to a site, grouped the way I actually use it.</p></div>
-      <div class="skills">
-        <div><h4>Equipment</h4><p>Preventive maintenance, calibration and traceability, IQ/OQ, fault finding, facilities, ISO 17025 and ISO 9001</p></div>
-        <div><h4>Automation</h4><p>Tecan, Beckman Biomek i7, PerkinElmer JANUS, PreciseFlex arms, ROS, stepper and motion control, Arduino, STM32</p></div>
-        <div><h4>Software</h4><p>Python, SQL and PostgreSQL, Java, C, operator GUIs, CMMS and asset systems, internal AI tools</p></div>
-        <div><h4>Running things</h4><p>PMP, internal audits, procurement from quote to invoice, training, daily operations</p></div>
+  <article id="autoom" class="case dark">
+    <div>
+      <span class="where">Porotech, 2026, in production</span>
+      <h3>AutoOM: a wafer-mapping microscope that runs by itself</h3>
+      <p>I inherited an automated reflectance microscope that couldn’t focus its own camera. I traced the faults (a serial timeout that only showed up in the packaged build, and about 300 steps of backlash in the focus gear), then rebuilt it.</p>
+      <ul>
+        <li>Replaced three bare Arduinos with one enclosed stepper controller, and wrote the firmware and a new operator GUI.</li>
+        <li>Added a motorised fine-focus axis (≤0.03 µm per microstep), coarse and fine autofocus at every point, and redundant anti-collision sensors.</li>
+        <li>Takes a photo and a reflectance spectrum at every point, calculates film thickness from the spectrum by FFT, and writes results straight to PostgreSQL.</li>
+      </ul>
+      <div class="metrics">
+        <div class="metric"><b>5–11 min</b><span>per wafer, down from ~37</span></div>
+        <div class="metric"><b>&lt;20 min</b><span>full 200 mm wafer, 2 mm grid</span></div>
+        <div class="metric"><b>~0.1 µm</b><span>thickness resolution</span></div>
+        <div class="metric"><b>~£100</b><span>hardware for the rebuild</span></div>
       </div>
     </div>
-  </div>
-</section>
+    <div class="side">
+      <h4>Before and after</h4>
+      <table class="ba">
+        <thead><tr><th scope="col"><span class="skip">Aspect</span></th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Control</th><td>Three bare Arduinos</td><td>One enclosed board, my firmware</td></tr>
+          <tr><th scope="row">Axes</th><td>3</td><td>4, with motorised fine focus</td></tr>
+          <tr><th scope="row">Focus</th><td>Manual</td><td>Autofocus at every point</td></tr>
+          <tr><th scope="row">Images</th><td>None</td><td>Photo and spectrum per point</td></tr>
+          <tr><th scope="row">Interface</th><td>Command line</td><td>Live GUI</td></tr>
+          <tr><th scope="row">Safety</th><td>No upper limit sensor</td><td>Redundant anti-collision</td></tr>
+          <tr><th scope="row">Data</th><td>Local files</td><td>PostgreSQL</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
 
-<section class="wrap" aria-labelledby="exp-h">
-  <div class="sec-head"><h2 id="exp-h">Experience</h2><p>Most recent first.</p></div>
-  <div class="roles">
-    <div class="role">
-      <div><h3>Equipment Engineer</h3><div class="when">Porotech, Cambridge<br>September 2025 to now</div></div>
+  <article id="cmms" class="case">
+    <div>
+      <span class="where">Porotech, 2025 to now, self-proposed</span>
+      <h3>Asset management and CMMS for the whole site</h3>
+      <p>When I joined, maintenance records sat in Fiix and I was its only user. I extended an open-source asset register into the site’s maintenance system of record, and I’m the one who keeps it honest.</p>
       <ul>
-        <li>The only equipment engineer for a microLED wafer line, covering process equipment and facilities, troubleshooting, and outside service when a fault needs the vendor.</li>
-        <li>Built and run the preventive maintenance and calibration programme: 80+ plans, 500+ work orders closed since September 2025.</li>
-        <li>Rebuilt the automated wafer-mapping microscope (above).</li>
-        <li>Operations Duty Lead in the rotation that replaced the operations manager role: I run the daily stand-up, set production priorities, assign technician work and wrote the leave process.</li>
-        <li>Deployed the site’s asset and maintenance system; Fire Marshal Lead and forklift operator.</li>
+        <li>Work orders and ticketing, automated preventive maintenance schedules, a maintenance calendar, asset check-in and check-out, and dashboards.</li>
+        <li>A purchase request and approval workflow, giving procurement an auditable trail where there was no ERP.</li>
+        <li>Migrated the historical maintenance records from Fiix with a custom importer.</li>
+        <li>Calibration for the site’s instruments is scheduled and tracked here too.</li>
       </ul>
     </div>
-    <div class="role">
-      <div><h3>Equipment Engineer</h3><div class="when">Novogene UK, Cambridge<br>May 2023 to 2025</div></div>
+    <div class="side">
+      <h4>In numbers</h4>
+      <div class="metrics" style="margin-top:0">
+        <div class="metric"><b>130+</b><span>registered assets</span></div>
+        <div class="metric"><b>80+</b><span>PM and calibration plans</span></div>
+        <div class="metric"><b>~580</b><span>work orders a year</span></div>
+        <div class="metric"><b>500+</b><span>closed by me since Sept 2025</span></div>
+      </div>
+    </div>
+  </article>
+
+  <article id="current" class="case">
+    <div>
+      <span class="where">Porotech, in use</span>
+      <h3>Etch endpoint current monitor</h3>
+      <p>Our electrochemical etch ends when the cell current decays. I built a small instrument on a Raspberry Pi Pico (RP2040) with an INA219 current sensor to catch that moment reliably.</p>
       <ul>
-        <li>Sole owner of the UK lab’s equipment, from procurement to disposal, under ISO 17025.</li>
-        <li>Equipment auditee for ISO 17025 (UKAS) and HTA inspections; Quality Lead and internal auditor.</li>
+        <li>Averaging and calibration bring the noise down to about ±0.24 mA RMS.</li>
+        <li>Streams data over USB or Wi-Fi (MQTT) to a real-time GUI.</li>
+        <li>Ships as a single-file installer that operators run themselves.</li>
+      </ul>
+    </div>
+    <div class="side">
+      <div class="metrics" style="margin-top:0">
+        <div class="metric"><b>0.1 mA</b><span>resolution</span></div>
+        <div class="metric"><b>±0.24 mA</b><span>RMS noise</span></div>
+      </div>
+    </div>
+  </article>
+
+  <article id="ml" class="case">
+    <div>
+      <span class="where">Porotech, production data</span>
+      <h3>Physics-informed ML for process monitoring</h3>
+      <p>A model that predicts wafer outcomes from process settings, so we can spot drift and anomalies early instead of after the fact.</p>
+      <ul>
+        <li>XGBoost and ExtraTrees ensemble trained on about 575 production wafer runs: 24 process inputs to 8 outputs.</li>
+        <li>Five physical constraints written into the loss, so it behaves sensibly outside the training range.</li>
+      </ul>
+    </div>
+    <div class="side">
+      <div class="metrics" style="margin-top:0">
+        <div class="metric"><b>R² 0.97</b><span>on the key optical output</span></div>
+        <div class="metric"><b>4.0%</b><span>error 30% beyond the training range</span></div>
+      </div>
+    </div>
+  </article>
+
+  <article id="falcon" class="case">
+    <div>
+      <span class="where">Novogene UK and Germany, 2022 to 2025</span>
+      <h3>Falcon 2.0 and 3.0 NGS automation lines</h3>
+      <p>Novogene builds its own automated sequencing-prep lines. I installed, commissioned and took live Falcon 2.0 in the UK and Falcon 3.0 in Germany, as the only automation engineer in Europe: hardware, network and software.</p>
+      <ul>
+        <li>Trained UK and German lab staff on both lines, more than 60 hours in total.</li>
+        <li>24/7 support for 10+ automation systems worldwide with teams in China and the US, about 200 cases a year.</li>
+        <li>Built a work-request system for a site that had none. It’s still in use.</li>
+        <li>Wrote Python tools that turned some manual tasks from hours into seconds.</li>
+      </ul>
+    </div>
+    <div class="side">
+      <img src="assets/lab.jpg" alt="An automated NGS lab line with robotic modules behind a glass enclosure" loading="lazy" style="border-radius:10px">
+    </div>
+  </article>
+
+  <article id="robots" class="case">
+    <div>
+      <span class="where">Novogene UK, 2022 to 2025</span>
+      <h3>Lab robots: install, qualify, program</h3>
+      <ul>
+        <li>Installed and qualified (IQ/OQ) seven robotic systems: three Tecan MagniFlex units and four PreciseFlex 400 arms. Tecan manufacturer certification, 2024.</li>
+        <li>Wrote Beckman Biomek i7 methods and PerkinElmer JANUS protocols, and contributed to the MagniFlex control software.</li>
+        <li>Sole owner of the UK lab’s equipment under ISO 17025: procurement to disposal, calibration and traceability, equipment auditee for UKAS and HTA, Quality Lead and internal auditor.</li>
         <li>Trained the German lab’s QA team in equipment management, measurement traceability and facility management.</li>
-        <li>Ran maintenance procurement end to end, from quotation to purchase order to invoice.</li>
       </ul>
     </div>
-    <div class="role">
-      <div><h3>Implementation Engineer</h3><div class="when">Novogene UK, Cambridge and Germany<br>May 2022 to 2025</div></div>
-      <ul>
-        <li>Deployed the company’s in-house NGS automation lines, Falcon II in the UK and Falcon III in Germany: hardware, network and software.</li>
-        <li>Installed and qualified (IQ/OQ) seven robotic systems: three Tecan MagniFlex and four PreciseFlex 400 arms. Tecan-certified.</li>
-        <li>Wrote Biomek i7 methods and JANUS protocols, and contributed to the MagniFlex control software.</li>
-        <li>24/7 support for 10+ automation systems worldwide with teams in China and the US; 200+ cases a year.</li>
-        <li>Trained UK and German staff for 60+ hours; wrote Python tools that cut some manual tasks from hours to seconds.</li>
-      </ul>
+    <div class="side">
+      <div class="metrics" style="margin-top:0">
+        <div class="metric"><b>7</b><span>systems through IQ/OQ</span></div>
+        <div class="metric"><b>4</b><span>robot platforms programmed</span></div>
+      </div>
     </div>
-    <div class="role">
-      <div><h3>IT Technician</h3><div class="when">Novogene UK, Cambridge<br>February to May 2022</div></div>
-      <ul><li>IT support across the European sites: Microsoft 365, Salesforce, LIMS and the internal IT procedures.</li></ul>
-    </div>
-    <div class="role">
-      <div><h3>IT Support Engineer</h3><div class="when">PayEase, Beijing<br>July 2020 to February 2021</div></div>
-      <ul><li>Interface testing for a B2B payments platform; wrote Java and Python demos of request signing and encryption; 50+ client cases a day.</li></ul>
-    </div>
-  </div>
-  <p class="award">Novogene Excellence Staff Award, 2024 and 2025.</p>
+  </article>
 </section>
 
-<section class="wrap" aria-labelledby="edu-h" style="padding-top:0">
-  <div class="sec-head"><h2 id="edu-h">Education</h2><p>Computer science, twice, in two very different places.</p></div>
-  <div class="edu">
-    <div><b>MSc Computing Science, Merit</b><span>University of Glasgow, 2021 to 2022</span><p>Thesis: a VR-controlled bomb-disposal robot, built in ROS and PyBullet. Also machine learning and cyber security.</p></div>
-    <div><b>BEng Computer Science and Technology</b><span>National University of Defense Technology, 2015 to 2019</span><p>Ranked third of 22. Embedded systems, networks, databases. Second author on a patent for a combined shellproof sub-assembly.</p></div>
-    <div><b>Certifications</b><span>Project Management Professional (PMP), valid to 2029</span><p>Tecan MagniFlex manufacturer certification, 2024. Full UK driving licence.</p></div>
+<section id="experience" class="band" aria-labelledby="exp-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="exp-h">Experience</h2><p>Most recent first.</p></div>
+    <div class="roles">
+      <div class="role">
+        <div><h3>Equipment Engineer</h3><div class="org">Porotech, Cambridge</div><div class="when">Sept 2025 to now</div></div>
+        <ul>
+          <li>Sole owner of the facility and process equipment of a GaN microLED fab under ISO 9001: preventive maintenance, daily facility checks, the site CMMS, assets and spares.</li>
+          <li>The site’s in-house field service engineer: first-line fault finding and repair, escalating to suppliers only when a fix is beyond us.</li>
+          <li>Schedule and track every instrument calibration and maintain the calibration procedure.</li>
+          <li>One of three rotating Operations Duty Leads that replaced the operations manager role, and the first to take the rotation: daily stand-up, production priorities, technician assignments, close-out reports for management.</li>
+          <li>Fire Marshal Lead and certified forklift operator.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <div><h3>Equipment Engineer</h3><div class="org">Novogene UK, Cambridge</div><div class="when">May 2023 to 2025</div></div>
+        <ul>
+          <li>Equipment lifecycle for the UK lab under ISO 17025: procurement, maintenance, calibration and disposal, with new procedures and record templates.</li>
+          <li>Quality Lead and internal auditor; ran three internal audits.</li>
+          <li>Single point of contact for equipment suppliers: warranty, contracts, IQ/OQ, calibration, service and repair.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <div><h3>Implementation Engineer</h3><div class="org">Novogene UK, Cambridge and Germany</div><div class="when">May 2022 to 2025</div></div>
+        <ul>
+          <li>Deployed Falcon 2.0 (UK) and Falcon 3.0 (Germany) automation lines, and supported 10+ systems worldwide.</li>
+          <li>Installed and qualified seven robotic systems and wrote liquid-handling methods.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <div><h3>IT Technician</h3><div class="org">Novogene UK, Cambridge</div><div class="when">Feb to May 2022</div></div>
+        <ul><li>IT support across the European sites: Microsoft 365, Salesforce, LIMS and internal IT procedures.</li></ul>
+      </div>
+      <div class="role">
+        <div><h3>IT Support Engineer</h3><div class="org">PayEase, Beijing</div><div class="when">July 2020 to Feb 2021</div></div>
+        <ul><li>Interface testing for a B2B payments platform; wrote Java and Python demos of request signing and encryption; 50+ client cases a day.</li></ul>
+      </div>
+    </div>
+    <p class="award">Novogene Excellence Staff Award, 2024 and 2025.</p>
   </div>
+</section>
 
+<section id="toolkit" class="wrap" aria-labelledby="tool-h">
+  <div class="sec-head"><h2 id="tool-h">Toolkit</h2></div>
+  <div class="skills">
+    <div><h4>Equipment</h4><p>Preventive maintenance, calibration and traceability, IQ/OQ, fault finding, facilities, ISO 17025 and ISO 9001</p></div>
+    <div><h4>Automation</h4><p>Tecan, Beckman Biomek i7, PerkinElmer JANUS, PreciseFlex arms, ROS, stepper and motion control, RP2040, Arduino, STM32</p></div>
+    <div><h4>Software</h4><p>Python, SQL and PostgreSQL, Java, C, operator GUIs, MQTT, CMMS and asset systems, scikit-learn and XGBoost</p></div>
+    <div><h4>Running things</h4><p>PMP, internal audits, procurement from quote to invoice, training, daily operations</p></div>
+  </div>
+</section>
+
+<section id="education" class="wrap tight" aria-labelledby="edu-h">
+  <div class="sec-head"><h2 id="edu-h">Education</h2></div>
+  <div class="edu">
+    <div><b>MSc Computing Science, Merit</b><span>University of Glasgow, 2021 to 2022</span><p>Thesis: a VR-controlled bomb-disposal robot in ROS and PyBullet. Also machine learning and cyber security.</p></div>
+    <div><b>BEng Computer Science and Technology</b><span>National University of Defense Technology, 2015 to 2019</span><p>Ranked 3rd of 22. Embedded systems, networks, databases. Second author on a patent.</p></div>
+    <div><b>Certifications</b><span>PMP, valid to 2029</span><p>Tecan MagniFlex manufacturer certification (2024). Forklift (RTITB). Full UK driving licence.</p></div>
+  </div>
   <div class="next">
-    <span class="de">Want the full CV? Ask me through the links on the home page.</span>
+    <a href="index.html#contact">Get in touch</a>
     <a href="life.html">Next: Life</a>
   </div>
 </section>
@@ -128,6 +247,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Tao Sun. All photos are my own.</span>
+    <span>Cambridge, UK</span>
   </div>
 </footer>
 </body>

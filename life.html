@@ -11,7 +11,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="sky">
+<div class="top-bar">
   <header class="wrap top">
     <a class="mark" href="index.html">Tao Sun</a>
     <nav aria-label="Main">
@@ -21,16 +21,27 @@
       <a href="index.html#contact">Contact</a>
     </nav>
   </header>
+</div>
+
+<div class="sky">
   <div class="wrap page-hero">
-    <h1>Life</h1>
-    <p>Traveller, runner, engineer. Cook and singer, maybe. I grew up where winter means real snow, and I still go looking for it.</p>
+    <div>
+      <h1>Life</h1>
+      <p>Traveller, runner, engineer. Cook and singer, maybe. I grew up where winter means real snow, and I still go looking for it.</p>
+    </div>
+    <nav class="jump" aria-label="On this page">
+      <a href="#running">Running</a>
+      <a href="#music">Music</a>
+      <a href="#photos">Photos</a>
+      <a href="#languages">Languages</a>
+    </nav>
   </div>
 </div>
 
 <main id="main">
-<section class="wrap" aria-labelledby="run-h">
+<section id="running" class="wrap" aria-labelledby="run-h">
   <div class="life-grid">
-    <div class="run">
+    <div class="panel run">
       <img src="assets/halfmarathon.jpg" alt="Tao in a neon running shirt with a race number at his first half marathon" loading="lazy">
       <div>
         <h3 id="run-h">Running</h3>
@@ -42,7 +53,7 @@
         </div>
       </div>
     </div>
-    <div class="likes">
+    <div class="panel likes">
       <h3>Things I like</h3>
       <dl>
         <dt>Making</dt><dd>Electronics, cooking, calligraphy</dd>
@@ -54,7 +65,7 @@
   </div>
 </section>
 
-<section class="dark" aria-labelledby="music-h">
+<section id="music" class="dark-band" aria-labelledby="music-h">
   <div class="wrap">
     <div class="sec-head"><h2 id="music-h">On repeat</h2><p>Mostly strings, piano and big cinematic sound, with one German rapper for balance.</p></div>
     <ul class="music">
@@ -68,8 +79,8 @@
   </div>
 </section>
 
-<section class="wrap" aria-labelledby="photo-h">
-  <div class="sec-head"><h2 id="photo-h">Photos</h2><p>Taken on my phone, from the far north of China to the south of Europe. Ask me if you’d like an original.</p></div>
+<section id="photos" class="wrap" aria-labelledby="photo-h">
+  <div class="sec-head"><h2 id="photo-h">Photos</h2><p>Taken on my phone, from the far north of China to the south of Europe.</p></div>
   <div class="gallery">
     <figure><img src="assets/birch.jpg" alt="Looking straight up at white birch trunks against a blue sky" loading="lazy"></figure>
     <figure><img src="assets/kelvingrove.jpg" alt="Kelvingrove Art Gallery lit red at dusk" loading="lazy"><figcaption>Kelvingrove, Glasgow</figcaption></figure>
@@ -92,15 +103,15 @@
   </div>
 </section>
 
-<section class="wrap" aria-labelledby="lang-h" style="padding-top:0">
-  <div class="sec-head"><h2 id="lang-h">Languages</h2><p>Three so far, one still under construction.</p></div>
+<section id="languages" class="wrap tight" aria-labelledby="lang-h">
+  <div class="sec-head"><h2 id="lang-h">Languages</h2></div>
   <div class="langs">
     <div><b>Chinese</b><p>Native</p></div>
     <div><b>English</b><p>Fluent. I’ve lived in it since 2021.</p></div>
     <div><b>German</b><p>Learning. <span class="de" lang="de">Ich habe gern zwei Kugeln Eis, bitte.</span></p></div>
   </div>
   <div class="next">
-    <span class="de">That’s the rest of me.</span>
+    <a href="index.html#contact">Get in touch</a>
     <a href="work.html">Back to Work</a>
   </div>
 </section>
@@ -109,6 +120,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Tao Sun. All photos are my own.</span>
+    <span>Cambridge, UK</span>
   </div>
 </footer>
 </body>
