@@ -98,7 +98,8 @@ p{text-wrap:pretty}
 /* route map */
 .route{margin:0;padding:1rem 0 2.5rem}
 .route .scroller{overflow-x:auto;scrollbar-width:thin}
-.route svg{width:100%;min-width:46rem;height:auto;display:block}
+.route svg{width:100%;min-width:46rem;height:auto;display:block;overflow:hidden}
+.route .land{fill:rgba(243,245,242,.06);stroke:rgba(243,245,242,.16);stroke-width:1;stroke-linejoin:round}
 .route figcaption{font-family:var(--serif);font-style:italic;color:var(--on-dark-muted);margin-top:.5rem;font-size:1.05rem}
 .route .grid line{stroke:var(--line-dark);stroke-width:1}
 .route .glow{fill:none;stroke:var(--aurora);stroke-width:10;opacity:.25;filter:blur(6px);stroke-linecap:round}
@@ -221,6 +222,8 @@ table.ba td{color:var(--snow)}
 .role h3{margin-bottom:.1rem}
 .role .org{font-weight:600;color:var(--pine)}
 .role ul{margin:0;padding-left:1.1rem}
+.role .ctx{margin:.5rem 0 0;font-size:.85rem;color:var(--muted)}
+.role li b{color:var(--pine)}
 .role li{margin-bottom:.45rem}
 .role li::marker{color:var(--pine)}
 .award{margin:1rem 0 0;color:var(--pine);font-weight:600}

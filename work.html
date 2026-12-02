@@ -55,6 +55,7 @@
       <ul>
         <li>Replaced three bare Arduinos with one enclosed stepper controller, and wrote the firmware and a new operator GUI.</li>
         <li>Added a motorised fine-focus axis (≤0.03 µm per microstep), coarse and fine autofocus at every point, and redundant anti-collision sensors.</li>
+        <li>Traced non-repeatable readings to Köhler illumination misalignment and chuck runout (separated from tilt with indicator readings at two radii), and locked the fixes into an SOP.</li>
         <li>Takes a photo and a reflectance spectrum at every point, calculates film thickness from the spectrum by FFT, and writes results straight to PostgreSQL.</li>
       </ul>
       <div class="metrics">
@@ -183,37 +184,36 @@
     <div class="sec-head"><h2 id="exp-h">Experience</h2><p>Most recent first.</p></div>
     <div class="roles">
       <div class="role">
-        <div><h3>Equipment Engineer</h3><div class="org">Porotech, Cambridge</div><div class="when">Sept 2025 to now</div></div>
+        <div><h3>Equipment Engineer</h3><div class="org">Porotech, Cambridge</div><div class="when">Sept 2025 to now</div><p class="ctx">GaN-on-Si microLED fab, ISO 9001</p></div>
         <ul>
-          <li>Sole owner of the facility and process equipment of a GaN microLED fab under ISO 9001: preventive maintenance, daily facility checks, the site CMMS, assets and spares.</li>
-          <li>The site’s in-house field service engineer: first-line fault finding and repair, escalating to suppliers only when a fix is beyond us.</li>
-          <li>Schedule and track every instrument calibration and maintain the calibration procedure.</li>
-          <li>One of three rotating Operations Duty Leads that replaced the operations manager role, and the first to take the rotation: daily stand-up, production priorities, technician assignments, close-out reports for management.</li>
-          <li>Fire Marshal Lead and certified forklift operator.</li>
+          <li><b>Facility and equipment owner.</b> Site owner for the facility and the process equipment fleet: preventive maintenance and scheduling, daily facility checks, the site CMMS, assets and spare parts, with a focus on utilisation and up-time.</li>
+          <li><b>Troubleshooting and repair.</b> The site’s in-house field service engineer: first-line fault finding and repair of process equipment and facility systems, escalating to external suppliers only when a fix is beyond in-house capability, and tracking every issue to closure in the CMMS.</li>
+          <li><b>Calibration control.</b> Schedule and track equipment calibration across the site and maintain the calibration procedure, keeping records audit-ready.</li>
+          <li><b>Operations Duty Lead.</b> Selected as the first of three rotating Operations Duty Leads when the operations manager role was removed, and have run site operations through the whole pilot. Take day-to-day operational decisions with the other leads, coordinate process engineers and technicians, drafted the ODL procedure (stop-work authority, decision log, handover rules) and the leave process, and write close-out reports for senior management.</li>
+          <li><b>Projects.</b> Rebuilt the AutoOM wafer-mapping microscope, built the asset and CMMS platform, an etch endpoint current monitor and a physics-informed process model (see above).</li>
+          <li><b>Safety.</b> Fire Marshal Lead for the site and certified forklift operator (RTITB).</li>
         </ul>
       </div>
       <div class="role">
-        <div><h3>Equipment Engineer</h3><div class="org">Novogene UK, Cambridge</div><div class="when">May 2023 to 2025</div></div>
+        <div><h3>Implementation and Equipment Engineer</h3><div class="org">Novogene UK, Cambridge and Germany</div><div class="when">May 2022 to Sept 2025</div><p class="ctx">Multi-site NGS laboratory, ISO/IEC 17025 and HTA</p></div>
         <ul>
-          <li>Equipment lifecycle for the UK lab under ISO 17025: procurement, maintenance, calibration and disposal, with new procedures and record templates.</li>
-          <li>Quality Lead and internal auditor; ran three internal audits.</li>
-          <li>Single point of contact for equipment suppliers: warranty, contracts, IQ/OQ, calibration, service and repair.</li>
-        </ul>
-      </div>
-      <div class="role">
-        <div><h3>Implementation Engineer</h3><div class="org">Novogene UK, Cambridge and Germany</div><div class="when">May 2022 to 2025</div></div>
-        <ul>
-          <li>Deployed Falcon 2.0 (UK) and Falcon 3.0 (Germany) automation lines, and supported 10+ systems worldwide.</li>
-          <li>Installed and qualified seven robotic systems and wrote liquid-handling methods.</li>
+          <li><b>Sole equipment owner.</b> The only person responsible for equipment at the UK site (QA title: Equipment Manager), covering the full lifecycle of 600+ instruments under ISO/IEC 17025 and UKAS: procurement, configuration, maintenance, calibration, measurement traceability, records and retirement.</li>
+          <li><b>Installation and qualification.</b> Independently delivered IQ/OQ for 7 automation systems (Tecan MagniFlex ×3, PreciseFlex 400 ×4) and maintained a 13-system production fleet across 4 vendors, including component-level part replacement on JANUS workstations. Tecan factory-certified, 2024.</li>
+          <li><b>Multi-site deployment.</b> Led installation, commissioning and go-live of the Falcon 2.0 and 3.0 automation platforms at the UK and German sites, as the only automation engineer in Europe.</li>
+          <li><b>24/7 technical support.</b> One of three engineers on a 24/7 global rotation supporting 10+ automated systems, resolving 200+ cases a year through structured triage, remote diagnosis and on-site fault finding.</li>
+          <li><b>Suppliers and procurement.</b> First point of responsibility for service contracts, warranties and calibration scheduling across the European sites, and owned maintenance and repair procurement end to end, from quotation to purchase order to invoice.</li>
+          <li><b>Work order system.</b> Built a work-request system for a site that had none, giving every request a clear intake, owner and tracking. Still in use.</li>
+          <li><b>Training.</b> 60+ hours of hands-on training, and the sole automation trainer for the UK and German lines. Trained the German site’s QA team in equipment management, measurement traceability and facility management for its ISO 14001 application.</li>
+          <li><b>Audit and documentation.</b> Equipment-side auditee in ISO and HTA audits and an externally trained internal auditor. Wrote the site’s ISO/IEC 17025 equipment management procedures, record templates and SOPs.</li>
         </ul>
       </div>
       <div class="role">
         <div><h3>IT Technician</h3><div class="org">Novogene UK, Cambridge</div><div class="when">Feb to May 2022</div></div>
-        <ul><li>IT support across the European sites: Microsoft 365, Salesforce, LIMS and internal IT procedures.</li></ul>
+        <ul><li>Administered Microsoft 365, Windows, LIMS and ERP access for the European operations, and wrote 10+ Python and batch scripts to automate lab and reporting tasks.</li></ul>
       </div>
       <div class="role">
         <div><h3>IT Support Engineer</h3><div class="org">PayEase, Beijing</div><div class="when">July 2020 to Feb 2021</div></div>
-        <ul><li>Interface testing for a B2B payments platform; wrote Java and Python demos of request signing and encryption; 50+ client cases a day.</li></ul>
+        <ul><li>Supported payment API integrations for 50+ business clients, from triage to resolution, and wrote Java and Python demos of request signing and encryption for client developers.</li></ul>
       </div>
     </div>
     <p class="award">Novogene Excellence Staff Award, 2024 and 2025.</p>
