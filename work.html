@@ -67,19 +67,15 @@
     <div>
       <span class="where">Porotech, 2026, in production</span>
       <h3>AutoOM: a wafer-mapping microscope that runs by itself</h3>
-      <p>I inherited an automated reflectance microscope that couldn’t focus its own camera. I traced the faults (a serial timeout that only showed up in the packaged build, and about 300 steps of backlash in the focus gear), then rebuilt it.</p>
+      <p>I inherited an automated reflectance microscope that couldn’t focus its own camera, and rebuilt it: a new controller, my own firmware and GUI, and a motorised fine-focus axis.</p>
       <ul>
-        <li>Replaced three bare Arduinos with one enclosed stepper controller, and wrote the firmware and a new operator GUI.</li>
-        <li>Four motorised axes (radius, rotation, stage height and a motorised fine-focus knob at about 0.031 µm per step), with redundant anti-collision sensors.</li>
-        <li>Height is picked on the envelope of a Z sweep: a sliding 2,400-step average that cancels the optical ripple, so the spectrum is always taken on the true peak. The same point comes back within σ 183 steps between runs, and 99.93% of points fall inside the ±2,000-step band that moves the fringes by under 1 nm.</li>
-        <li>Two-pass camera autofocus (coarse at ~25 fps, then a 4-frame verify) accepts a sharp photo on 99.9% of points, and the photo moves never touch the stored spectrum.</li>
-        <li>White and dark references taken automatically from a side mirror, valid for 45 minutes, then forced fresh.</li>
-        <li>Traced non-repeatable readings to Köhler illumination misalignment and chuck runout (separated from tilt with indicator readings at two radii), and locked the fixes into an SOP.</li>
-        <li>Takes a photo and a reflectance spectrum at every point, calculates film thickness from the spectrum by FFT, and writes results straight to PostgreSQL.</li>
+        <li>Picks height on the envelope of a Z sweep, so every spectrum is taken on the true peak. The same point repeats within σ 183 steps.</li>
+        <li>Two-pass camera autofocus gets a sharp photo on 99.9% of points; thickness comes from each spectrum by FFT, straight into PostgreSQL.</li>
+        <li>Root-caused the original faults: a serial timeout in the packaged build and about 300 steps of gear backlash.</li>
       </ul>
       <div class="metrics">
-        <div class="metric"><b>~6 min</b><span>per wafer, down from ~37 (17 min with photo autofocus)</span></div>
-        <div class="metric"><b>σ 183</b><span>steps focus repeatability at the same point</span></div>
+        <div class="metric"><b>~6 min</b><span>per wafer, down from ~37</span></div>
+        <div class="metric"><b>σ 183</b><span>steps, same-point focus repeat</span></div>
         <div class="metric"><b>~0.1 µm</b><span>thickness resolution</span></div>
         <div class="metric"><b>~£100</b><span>hardware for the rebuild</span></div>
       </div>
