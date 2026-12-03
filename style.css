@@ -254,7 +254,10 @@ table.ba td{color:var(--snow)}
 .likes dt:first-child{margin-top:0}
 .likes dd{margin:.1rem 0 0;color:var(--muted)}
 .music{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
-.music li{padding:1rem 1.1rem;border-radius:12px;background:rgba(243,245,242,.06);border:1px solid var(--line-dark)}
+.music li{border-radius:12px;background:rgba(243,245,242,.06);border:1px solid var(--line-dark);transition:border-color .2s,background .2s}
+.music li:hover{border-color:var(--aurora);background:rgba(70,209,159,.08)}
+.music a{display:block;padding:1rem 1.1rem;text-decoration:none;color:inherit}
+.music em{display:block;margin-top:.5rem;font-style:normal;font-size:.82rem;font-weight:600;color:var(--aurora)}
 .music b{display:block;font-weight:600}
 .music span{color:var(--on-dark-muted);font-family:var(--serif);font-style:italic;font-size:1.1rem}
 .dark-band{background:var(--pine);color:var(--snow)}
