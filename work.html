@@ -45,6 +45,7 @@
     <div class="actions" style="justify-content:flex-end;margin-bottom:1rem"><a class="btn solid" href="TaoSun_CV.pdf" download>Download CV (PDF)</a></div>
     <nav class="jump" aria-label="On this page">
       <a href="#autoom">AutoOM</a>
+      <a href="#wmm">Wafer maps</a>
       <a href="#cmms">CMMS</a>
       <a href="#current">Current monitor</a>
       <a href="#ml">Process ML</a>
@@ -95,6 +96,34 @@
         </tbody>
       </table>
     </div>
+      <div class="shots">
+      <figure><img src="assets/autoom-gui.webp" alt="AutoOM software: wafer map of 25 measurement points, live camera view, reflectance spectrum and Z focus sweep on one screen" loading="lazy"><figcaption>The operator GUI I wrote: wafer map, live camera, spectrum and focus sweep on one screen (demo mode)</figcaption></figure>
+      <figure><img src="assets/autoom-controller.webp" alt="Open black enclosure with a stepper controller board, wiring, power supply and cooling fan" loading="lazy"><figcaption>The controller box I built to replace three bare Arduinos</figcaption></figure>
+      <figure><img src="assets/autoom-camera.webp" alt="Microscope camera image of a wafer surface in blue tones" loading="lazy"><figcaption>An autofocused photo, taken at every point</figcaption></figure>
+    </div>
+</article>
+
+    <article id="wmm" class="case dark">
+    <div>
+      <span class="where">Porotech, 2026, forked from AutoOM</span>
+      <h3>Wafer Mapping Master: full-wafer thickness maps on the same rig</h3>
+      <p>AutoOM measures 25 fixed points. I split off a second program that uses the same hardware to scan the whole wafer in rings and build a full thickness map, so we can see patterns that 25 points miss.</p>
+      <ul>
+        <li>13-point surface calibration before each scan keeps focus across the wafer; a ±2,000-step Z error changes thickness by ≤0.2%.</li>
+        <li>Benchmarked against a commercial PL mapper: correlation r = 0.947, and our map covers Ø196 mm against its Ø184 mm, so it also shows damage at the very edge.</li>
+        <li>Thickness from each spectrum by FFT; smoothed and linear maps, so small defects aren’t averaged away.</li>
+        <li>Cut spectra files from 16 MB to 5 MB and load time from 70 s to 7 s.</li>
+      </ul>
+      <div class="metrics">
+        <div class="metric"><b>~7,700</b><span>spectra per wafer at 2 mm pitch</span></div>
+        <div class="metric"><b>~20 min</b><span>full wafer at 2 mm, calibration included</span></div>
+        <div class="metric"><b>4.7 nm</b><span>RMS repeatability (r = 0.991)</span></div>
+        <div class="metric"><b>~3 nm</b><span>point noise</span></div>
+      </div>
+    </div>
+    <div class="side">
+      <figure class="shot-one"><img src="assets/wmm-thickness-map.webp" alt="Mapping software showing a full-wafer thickness map as a colour contour plot, with wafer identifiers and values blurred" loading="lazy"><figcaption>A full-wafer thickness map. Wafer IDs and values blurred.</figcaption></figure>
+    </div>
   </article>
 
   <article id="cmms" class="case">
@@ -118,7 +147,10 @@
         <div class="metric"><b>500+</b><span>closed by me since Sept 2025</span></div>
       </div>
     </div>
-  </article>
+      <div class="shots one">
+      <figure><img src="assets/cmms-dashboard.webp" alt="Asset management and CMMS dashboard with asset status chart, work orders by status and a maintenance calendar, calendar entries blurred" loading="lazy"><figcaption>The site dashboard: 137 assets and 1,600+ work orders tracked. Calendar entries blurred.</figcaption></figure>
+    </div>
+</article>
 
   <article id="current" class="case">
     <div>
@@ -132,7 +164,8 @@
       </ul>
     </div>
     <div class="side">
-      <div class="metrics" style="margin-top:0">
+      <figure class="shot-one"><img src="assets/pico-ammeter.webp" alt="Small black enclosure labelled PicoAmpMeter WiFi with red and black test leads and a USB cable" loading="lazy"><figcaption>The finished instrument</figcaption></figure>
+      <div class="metrics">
         <div class="metric"><b>0.1 mA</b><span>resolution</span></div>
         <div class="metric"><b>±0.24 mA</b><span>RMS noise</span></div>
       </div>
