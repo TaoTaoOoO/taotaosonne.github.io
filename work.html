@@ -47,10 +47,10 @@
       <a href="#autoom">AutoOM</a>
       <a href="#wmm">Wafer maps</a>
       <a href="#cmms">CMMS</a>
-      <a href="#current">Current monitor</a>
-      <a href="#ml">Process ML</a>
       <a href="#falcon">Falcon lines</a>
       <a href="#robots">Lab robots</a>
+      <a href="#current">Current monitor</a>
+      <a href="#ml">Process ML</a>
       <a href="#experience">Experience</a>
       <a href="#toolkit">Toolkit</a>
       <a href="#education">Education</a>
@@ -61,10 +61,11 @@
 
 <main id="main">
 <section class="wrap" aria-labelledby="proj-h">
-  <div class="sec-head"><h2 id="proj-h">Projects</h2><p>Things I proposed, built or led, with the numbers that came out of them.</p></div>
+  <div class="sec-head"><h2 id="proj-h">Projects</h2><p>The four dark cards are the headline projects, each showing a different side of what I do: building instruments, measurement and data, running systems, and deploying at scale.</p></div>
 
   <article id="autoom" class="case dark">
     <div>
+      <span class="cap">Building instruments</span>
       <span class="where">Porotech, 2026, in production</span>
       <h3>AutoOM: a wafer-mapping microscope that runs by itself</h3>
       <p>I inherited an automated reflectance microscope that couldn’t focus its own camera, and rebuilt it: a new controller, my own firmware and GUI, and a motorised fine-focus axis.</p>
@@ -102,8 +103,9 @@
     </div>
 </article>
 
-    <article id="wmm" class="case dark">
+  <article id="wmm" class="case dark">
     <div>
+      <span class="cap">Metrology and data</span>
       <span class="where">Porotech, 2026, forked from AutoOM</span>
       <h3>Wafer Mapping Master: full-wafer thickness maps on the same rig</h3>
       <p>AutoOM measures 25 fixed points. I split off a second program that uses the same hardware to scan the whole wafer in rings and build a full thickness map, so we can see patterns that 25 points miss.</p>
@@ -125,8 +127,9 @@
     </div>
   </article>
 
-  <article id="cmms" class="case">
+  <article id="cmms" class="case dark">
     <div>
+      <span class="cap">Systems and operations</span>
       <span class="where">Porotech, 2025 to now, self-proposed</span>
       <h3>Asset management and CMMS for the whole site</h3>
       <p>When I joined, maintenance records sat in Fiix and I was its only user. I extended an open-source asset register into the site’s maintenance system of record, and I’m the one who keeps it honest.</p>
@@ -151,8 +154,47 @@
     </div>
 </article>
 
+  <article id="falcon" class="case dark">
+    <div>
+      <span class="cap">Deployment and training</span>
+      <span class="where">Novogene UK and Germany, 2022 to 2025</span>
+      <h3>Falcon 2.0 and 3.0 NGS automation lines</h3>
+      <p>Novogene builds its own automated sequencing-prep lines. I installed, commissioned and took live Falcon 2.0 in the UK and Falcon 3.0 in Germany, as the only automation engineer in Europe: hardware, network and software.</p>
+      <ul>
+        <li>Trained UK and German lab staff on both lines, more than 60 hours in total.</li>
+        <li>24/7 support for 10+ automation systems worldwide with teams in China and the US, about 200 cases a year.</li>
+        <li>Built a work-request system for a site that had none. It’s still in use.</li>
+        <li>Wrote Python tools that turned some manual tasks from hours into seconds.</li>
+      </ul>
+    </div>
+    <div class="side">
+      <img src="assets/lab.webp" alt="An automated NGS lab line with robotic modules behind a glass enclosure" loading="lazy" style="border-radius:10px">
+    </div>
+  </article>
+
+  <article id="robots" class="case">
+    <div>
+      <span class="cap">Qualification and compliance</span>
+      <span class="where">Novogene UK, 2022 to 2025</span>
+      <h3>Lab robots: install, qualify, program</h3>
+      <ul>
+        <li>Installed and qualified (IQ/OQ) seven robotic systems: three Tecan MagniFlex units and four PreciseFlex 400 arms. Tecan manufacturer certification, 2024.</li>
+        <li>Wrote Beckman Biomek i7 methods and PerkinElmer JANUS protocols, and contributed to the MagniFlex control software.</li>
+        <li>Sole owner of the UK lab’s equipment under ISO 17025: procurement to disposal, calibration and traceability, equipment auditee for UKAS and HTA, Quality Lead and internal auditor.</li>
+        <li>Trained the German lab’s QA team in equipment management, measurement traceability and facility management.</li>
+      </ul>
+    </div>
+    <div class="side">
+      <div class="metrics" style="margin-top:0">
+        <div class="metric"><b>7</b><span>systems through IQ/OQ</span></div>
+        <div class="metric"><b>4</b><span>robot platforms programmed</span></div>
+      </div>
+    </div>
+  </article>
+
   <article id="current" class="case">
     <div>
+      <span class="cap">Electronics</span>
       <span class="where">Porotech, in use</span>
       <h3>Etch endpoint current monitor</h3>
       <p>Our electrochemical etch ends when the cell current decays. I built a small instrument on a Raspberry Pi Pico (RP2040) with an INA219 current sensor to catch that moment reliably.</p>
@@ -173,6 +215,7 @@
 
   <article id="ml" class="case">
     <div>
+      <span class="cap">Modelling</span>
       <span class="where">Porotech, production data</span>
       <h3>Physics-informed ML for process monitoring</h3>
       <p>A model that predicts wafer outcomes from process settings, so we can spot drift and anomalies early instead of after the fact.</p>
@@ -185,42 +228,6 @@
       <div class="metrics" style="margin-top:0">
         <div class="metric"><b>R² 0.97</b><span>on the key optical output</span></div>
         <div class="metric"><b>4.0%</b><span>error 30% beyond the training range</span></div>
-      </div>
-    </div>
-  </article>
-
-  <article id="falcon" class="case">
-    <div>
-      <span class="where">Novogene UK and Germany, 2022 to 2025</span>
-      <h3>Falcon 2.0 and 3.0 NGS automation lines</h3>
-      <p>Novogene builds its own automated sequencing-prep lines. I installed, commissioned and took live Falcon 2.0 in the UK and Falcon 3.0 in Germany, as the only automation engineer in Europe: hardware, network and software.</p>
-      <ul>
-        <li>Trained UK and German lab staff on both lines, more than 60 hours in total.</li>
-        <li>24/7 support for 10+ automation systems worldwide with teams in China and the US, about 200 cases a year.</li>
-        <li>Built a work-request system for a site that had none. It’s still in use.</li>
-        <li>Wrote Python tools that turned some manual tasks from hours into seconds.</li>
-      </ul>
-    </div>
-    <div class="side">
-      <img src="assets/lab.webp" alt="An automated NGS lab line with robotic modules behind a glass enclosure" loading="lazy" style="border-radius:10px">
-    </div>
-  </article>
-
-  <article id="robots" class="case">
-    <div>
-      <span class="where">Novogene UK, 2022 to 2025</span>
-      <h3>Lab robots: install, qualify, program</h3>
-      <ul>
-        <li>Installed and qualified (IQ/OQ) seven robotic systems: three Tecan MagniFlex units and four PreciseFlex 400 arms. Tecan manufacturer certification, 2024.</li>
-        <li>Wrote Beckman Biomek i7 methods and PerkinElmer JANUS protocols, and contributed to the MagniFlex control software.</li>
-        <li>Sole owner of the UK lab’s equipment under ISO 17025: procurement to disposal, calibration and traceability, equipment auditee for UKAS and HTA, Quality Lead and internal auditor.</li>
-        <li>Trained the German lab’s QA team in equipment management, measurement traceability and facility management.</li>
-      </ul>
-    </div>
-    <div class="side">
-      <div class="metrics" style="margin-top:0">
-        <div class="metric"><b>7</b><span>systems through IQ/OQ</span></div>
-        <div class="metric"><b>4</b><span>robot platforms programmed</span></div>
       </div>
     </div>
   </article>
@@ -294,7 +301,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Tao Sun. All photos are my own.</span>
-    <span>Cambridge, UK</span>
+    <span>Cambridge, UK. Built with <a href="https://claude.ai">Claude</a>.</span>
   </div>
 </footer>
 <script data-goatcounter="https://taotaosonne.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

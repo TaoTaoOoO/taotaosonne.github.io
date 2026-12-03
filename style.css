@@ -206,6 +206,8 @@ h4{font-size:1rem;margin:0 0 .25rem}
 /* ---------- work page ---------- */
 .case{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2.5rem;padding:2rem;border-radius:16px;background:var(--paper);box-shadow:var(--shadow);margin-bottom:1.25rem;scroll-margin-top:5rem}
 .case.dark{background:linear-gradient(150deg,#1d4a41,var(--night));color:var(--snow);box-shadow:var(--shadow-lift)}
+.cap{display:inline-block;font-size:.78rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;margin-bottom:.6rem;background:var(--fog);color:var(--pine)}
+.case.dark .cap{background:rgba(70,209,159,.16);color:var(--aurora)}
 .case .where{font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:.4rem;display:block}
 .case.dark .where{color:var(--aurora)}
 .case h3{font-size:1.6rem;margin-bottom:.75rem}
