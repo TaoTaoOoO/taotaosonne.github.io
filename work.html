@@ -72,11 +72,11 @@
       <ul>
         <li><b>Found why the old rig failed.</b> A communication timeout that only appeared in the packaged software, and about 300 motor steps of slack in the gears. I cancelled the slack in firmware by always approaching a position from the same direction.</li>
         <li><b>Rebuilt the hardware for about £100.</b> One enclosed controller replaced three loose Arduinos. I wrote its firmware, added a motorised fine-focus axis, and fitted a second, independent crash sensor so the lens can’t hit the wafer.</li>
-        <li><b>Wrote the operator software.</b> At each point it finds focus by itself, takes the spectrum at the best height, takes a photo, calculates the thickness and uploads it all to PostgreSQL. Across 3,389 production points, 99.9% of spectra were taken close enough to focus that the thickness is off by less than 0.2%.</li>
+        <li><b>Wrote the operator software.</b> At each point it finds focus by itself, takes the spectrum at the best height, takes a photo, calculates the thickness and uploads it all to PostgreSQL. Across over 3,000 production points, 99.9% of spectra were taken close enough to focus that the thickness is off by less than 0.2%.</li>
       </ul>
       <div class="metrics">
         <div class="metric"><b>6–15 min</b><span>per wafer, unattended</span></div>
-        <div class="metric"><b>99.9%</b><span>of 3,389 production points measured in focus</span></div>
+        <div class="metric"><b>99.9%</b><span>of 3,000+ production points measured in focus</span></div>
         <div class="metric"><b>25</b><span>points, each with thickness and photo</span></div>
         <div class="metric"><b>~£100</b><span>hardware for the rebuild</span></div>
       </div>
