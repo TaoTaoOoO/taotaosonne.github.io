@@ -74,12 +74,6 @@
         <li><b>Rebuilt the hardware for about £100.</b> One enclosed controller replaced three loose Arduinos. I wrote its firmware, added a motorised fine-focus axis, and fitted a second, independent crash sensor so the lens can’t hit the wafer.</li>
         <li><b>Wrote the operator software.</b> At each point it finds focus by itself, takes the spectrum at the best height, takes a photo, calculates the thickness and uploads it all to PostgreSQL. Across over 3,000 production points, 99.9% of spectra were taken close enough to focus that the thickness is off by less than 0.2%.</li>
       </ul>
-      <div class="metrics">
-        <div class="metric"><b>6–15 min</b><span>per wafer, unattended</span></div>
-        <div class="metric"><b>99.9%</b><span>of 3,000+ production points measured in focus</span></div>
-        <div class="metric"><b>25</b><span>points, each with thickness and photo</span></div>
-        <div class="metric"><b>~£100</b><span>hardware for the rebuild</span></div>
-      </div>
     </div>
     <div class="side">
       <h4>Before and after</h4>
@@ -93,6 +87,12 @@
           <tr><th scope="row">Data</th><td>Files on one PC</td><td>Company database</td></tr>
         </tbody>
       </table>
+      <div class="metrics">
+        <div class="metric"><b>6–15 min</b><span>per wafer, unattended</span></div>
+        <div class="metric"><b>99.9%</b><span>of 3,000+ production points measured in focus</span></div>
+        <div class="metric"><b>25</b><span>points, each with thickness and photo</span></div>
+        <div class="metric"><b>~£100</b><span>hardware for the rebuild</span></div>
+      </div>
     </div>
       <div class="shots">
       <figure><img src="assets/autoom-gui.webp" alt="AutoOM software: wafer map of 25 measurement points, live camera view, reflectance spectrum and Z focus sweep on one screen" loading="lazy"><figcaption>The operator GUI I wrote: wafer map, live camera, spectrum and focus sweep on one screen (demo mode)</figcaption></figure>
@@ -112,15 +112,15 @@
         <li><b>Checked against a commercial mapper.</b> The maps agree (r = 0.947), and ours reaches 6 mm further towards the edge (Ø196 vs Ø184 mm), so it shows edge damage the commercial tool misses.</li>
         <li><b>Repeatable.</b> Scanning the same wafer twice gives a 4.7 nm RMS difference (r = 0.991).</li>
       </ul>
+    </div>
+    <div class="side">
+      <figure class="shot-one"><img src="assets/wmm-thickness-map.webp" alt="Mapping software showing a full-wafer thickness map as a colour contour plot, with wafer identifiers and values blurred" loading="lazy"><figcaption>A full-wafer thickness map. Wafer IDs and values blurred.</figcaption></figure>
       <div class="metrics">
         <div class="metric"><b>~7,700</b><span>spectra per wafer</span></div>
         <div class="metric"><b>~20 min</b><span>full wafer, calibration included</span></div>
         <div class="metric"><b>4.7 nm</b><span>repeatability</span></div>
         <div class="metric"><b>Ø196 mm</b><span>coverage, vs Ø184 mm commercial</span></div>
       </div>
-    </div>
-    <div class="side">
-      <figure class="shot-one"><img src="assets/wmm-thickness-map.webp" alt="Mapping software showing a full-wafer thickness map as a colour contour plot, with wafer identifiers and values blurred" loading="lazy"><figcaption>A full-wafer thickness map. Wafer IDs and values blurred.</figcaption></figure>
     </div>
   </article>
 
