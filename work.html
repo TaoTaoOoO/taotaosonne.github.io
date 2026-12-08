@@ -67,17 +67,17 @@
     <div>
       <span class="cap">Building instruments</span>
       <span class="where">Porotech, 2026, in production</span>
-      <h3>AutoOM: a wafer-mapping microscope that runs by itself</h3>
-      <p>I inherited an automated reflectance microscope that couldn’t focus its own camera, and rebuilt it: a new controller, my own firmware and GUI, and a motorised fine-focus axis.</p>
+      <h3>AutoOM: a microscope that measures every production wafer by itself</h3>
+      <p>Every wafer we make is measured before and after etching: white light is shone onto 25 points, and the reflected spectrum gives the thickness of the layers. This used to be done by hand, with a technician focusing the microscope at each point. The automated rig I inherited could collect spectra but couldn’t focus, so it took no photos and still needed an engineer to drive it. I rebuilt it end to end: controller, firmware, operator software and a new fine-focus axis. Now an operator loads a wafer and presses Start, and every point gets a thickness and a photo, sent straight to the company database.</p>
       <ul>
-        <li>Picks height on the envelope of a Z sweep, so every spectrum is taken on the true peak. The same point repeats within σ 183 steps.</li>
-        <li>Two-pass camera autofocus gets a sharp photo on 99.9% of points; thickness comes from each spectrum by FFT, straight into PostgreSQL.</li>
-        <li>Root-caused the original faults: a serial timeout in the packaged build and about 300 steps of gear backlash.</li>
+        <li><b>Found why the old rig failed.</b> A communication timeout that only appeared in the packaged software, and about 300 motor steps of slack in the gears. I cancelled the slack in firmware by always approaching a position from the same direction.</li>
+        <li><b>Rebuilt the hardware for about £100.</b> One enclosed controller replaced three loose Arduinos. I wrote its firmware, added a motorised fine-focus axis, and fitted a second, independent crash sensor so the lens can’t hit the wafer.</li>
+        <li><b>Wrote the operator software.</b> At each point it finds focus by itself, takes the spectrum at the best height, takes a photo, calculates the thickness and uploads it all to PostgreSQL. Across 3,389 production points, 99.9% of spectra were taken close enough to focus that the thickness is off by less than 0.2%.</li>
       </ul>
       <div class="metrics">
-        <div class="metric"><b>~6 min</b><span>per wafer, down from ~37</span></div>
-        <div class="metric"><b>σ 183</b><span>steps, same-point focus repeat</span></div>
-        <div class="metric"><b>~0.1 µm</b><span>thickness resolution</span></div>
+        <div class="metric"><b>6–15 min</b><span>per wafer, unattended</span></div>
+        <div class="metric"><b>99.9%</b><span>of 3,389 production points measured in focus</span></div>
+        <div class="metric"><b>25</b><span>points, each with thickness and photo</span></div>
         <div class="metric"><b>~£100</b><span>hardware for the rebuild</span></div>
       </div>
     </div>
@@ -86,19 +86,17 @@
       <table class="ba">
         <thead><tr><th scope="col"><span class="skip">Aspect</span></th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Control</th><td>Three bare Arduinos</td><td>One enclosed board, my firmware</td></tr>
-          <tr><th scope="row">Axes</th><td>3</td><td>4, with motorised fine focus</td></tr>
-          <tr><th scope="row">Focus</th><td>Manual</td><td>Autofocus at every point</td></tr>
-          <tr><th scope="row">Images</th><td>None</td><td>Photo and spectrum per point</td></tr>
-          <tr><th scope="row">Interface</th><td>Command line</td><td>Live GUI</td></tr>
-          <tr><th scope="row">Safety</th><td>No upper limit sensor</td><td>Redundant anti-collision</td></tr>
-          <tr><th scope="row">Data</th><td>Local files</td><td>PostgreSQL</td></tr>
+          <tr><th scope="row">Measurement</th><td>Technicians focused by hand; the first automated rig took spectra only</td><td>Focus, spectrum, photo and thickness at every point</td></tr>
+          <tr><th scope="row">Who runs it</th><td>An engineer, from the command line</td><td>Any operator, one button</td></tr>
+          <tr><th scope="row">Hardware</th><td>Three loose Arduinos, 3 axes</td><td>One enclosed controller, 4 axes with motorised fine focus</td></tr>
+          <tr><th scope="row">Crash protection</th><td>Nothing at the top of travel</td><td>Two independent sensors</td></tr>
+          <tr><th scope="row">Data</th><td>Files on one PC</td><td>Company database</td></tr>
         </tbody>
       </table>
     </div>
       <div class="shots">
       <figure><img src="assets/autoom-gui.webp" alt="AutoOM software: wafer map of 25 measurement points, live camera view, reflectance spectrum and Z focus sweep on one screen" loading="lazy"><figcaption>The operator GUI I wrote: wafer map, live camera, spectrum and focus sweep on one screen (demo mode)</figcaption></figure>
-      <figure><img src="assets/autoom-controller.webp" alt="Open black enclosure with a stepper controller board, wiring, power supply and cooling fan" loading="lazy"><figcaption>The controller box I built to replace three bare Arduinos</figcaption></figure>
+      <figure><img src="assets/autoom-controller.webp" alt="Open black enclosure with a stepper controller board, wiring, power supply and cooling fan" loading="lazy"><figcaption>The controller box I built to replace three loose Arduinos</figcaption></figure>
       <figure><img src="assets/autoom-camera.webp" alt="Microscope camera image of a wafer surface in blue tones" loading="lazy"><figcaption>An autofocused photo, taken at every point</figcaption></figure>
     </div>
 </article>
@@ -107,19 +105,18 @@
     <div>
       <span class="cap">Metrology and data</span>
       <span class="where">Porotech, 2026, forked from AutoOM</span>
-      <h3>Wafer Mapping Master: full-wafer thickness maps on the same rig</h3>
-      <p>AutoOM measures 25 fixed points. I split off a second program that uses the same hardware to scan the whole wafer in rings and build a full thickness map, so we can see patterns that 25 points miss.</p>
+      <h3>Wafer Mapping Master: whole-wafer thickness maps on the same rig</h3>
+      <p>25 points give the average, but they don’t show where a wafer goes wrong, such as a damaged edge or a patch that etched unevenly. I wrote a second program for the same hardware. It scans the whole wafer in rings, about 7,700 spectra at 2 mm spacing, and turns them into a full thickness map in about 20 minutes.</p>
       <ul>
-        <li>13-point surface calibration before each scan keeps focus across the wafer; a ±2,000-step Z error changes thickness by ≤0.2%.</li>
-        <li>Benchmarked against a commercial PL mapper: correlation r = 0.947, and our map covers Ø196 mm against its Ø184 mm, so it also shows damage at the very edge.</li>
-        <li>Thickness from each spectrum by FFT; smoothed and linear maps, so small defects aren’t averaged away.</li>
-        <li>Cut spectra files from 16 MB to 5 MB and load time from 70 s to 7 s.</li>
+        <li><b>Stays in focus across the wafer.</b> It first measures the surface height at 13 points, then follows that surface during the scan. Even a large focus error shifts the thickness by under 0.2%.</li>
+        <li><b>Checked against a commercial mapper.</b> The maps agree (r = 0.947), and ours reaches 6 mm further towards the edge (Ø196 vs Ø184 mm), so it shows edge damage the commercial tool misses.</li>
+        <li><b>Repeatable.</b> Scanning the same wafer twice gives a 4.7 nm RMS difference (r = 0.991).</li>
       </ul>
       <div class="metrics">
-        <div class="metric"><b>~7,700</b><span>spectra per wafer at 2 mm pitch</span></div>
-        <div class="metric"><b>~20 min</b><span>full wafer at 2 mm, calibration included</span></div>
-        <div class="metric"><b>4.7 nm</b><span>RMS repeatability (r = 0.991)</span></div>
-        <div class="metric"><b>~3 nm</b><span>point noise</span></div>
+        <div class="metric"><b>~7,700</b><span>spectra per wafer</span></div>
+        <div class="metric"><b>~20 min</b><span>full wafer, calibration included</span></div>
+        <div class="metric"><b>4.7 nm</b><span>repeatability</span></div>
+        <div class="metric"><b>Ø196 mm</b><span>coverage, vs Ø184 mm commercial</span></div>
       </div>
     </div>
     <div class="side">
@@ -244,7 +241,7 @@
           <li><b>Troubleshooting and repair.</b> The site’s in-house field service engineer: first-line fault finding and repair of process equipment and facility systems, escalating to external suppliers only when a fix is beyond in-house capability, and tracking every issue to closure in the CMMS.</li>
           <li><b>Calibration control.</b> Schedule and track equipment calibration across the site and maintain the calibration procedure, keeping records audit-ready.</li>
           <li><b>Operations Duty Lead.</b> Selected as the first of three rotating Operations Duty Leads when the operations manager role was removed, and have run site operations through the whole pilot. Take day-to-day operational decisions with the other leads, coordinate process engineers and technicians, drafted the ODL procedure (stop-work authority, decision log, handover rules) and the leave process, and write close-out reports for senior management.</li>
-          <li><b>Projects.</b> Rebuilt the AutoOM wafer-mapping microscope, built the asset and CMMS platform, an etch endpoint current monitor and a physics-informed process model (see above).</li>
+          <li><b>Projects.</b> Rebuilt the AutoOM wafer measurement microscope, built the asset and CMMS platform, an etch endpoint current monitor and a physics-informed process model (see above).</li>
           <li><b>Safety.</b> Fire Marshal Lead for the site and certified forklift operator (RTITB).</li>
         </ul>
       </div>
