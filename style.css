@@ -385,3 +385,4 @@ footer .wrap{padding-block:1.75rem;display:flex;justify-content:space-between;ga
   .route text .yr{display:none}
   .places-map text{font-size:26px}
 }
+.shots.one img.crop{max-height:19rem;object-fit:cover;object-position:top}

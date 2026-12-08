@@ -47,10 +47,9 @@
       <a href="#autoom">AutoOM</a>
       <a href="#wmm">Wafer maps</a>
       <a href="#cmms">CMMS</a>
-      <a href="#falcon">Falcon lines</a>
-      <a href="#robots">Lab robots</a>
-      <a href="#current">Current monitor</a>
       <a href="#ml">Process ML</a>
+      <a href="#ngs">NGS automation</a>
+      <a href="#current">Current monitor</a>
       <a href="#experience">Experience</a>
       <a href="#toolkit">Toolkit</a>
       <a href="#education">Education</a>
@@ -61,7 +60,7 @@
 
 <main id="main">
 <section class="wrap" aria-labelledby="proj-h">
-  <div class="sec-head"><h2 id="proj-h">Projects</h2><p>The four dark cards are the headline projects, each showing a different side of what I do: building instruments, measurement and data, running systems, and deploying at scale.</p></div>
+  <div class="sec-head"><h2 id="proj-h">Projects</h2><p>What I built, what it’s for and what it changed. The first four are the main ones.</p></div>
 
   <article id="autoom" class="case dark">
     <div>
@@ -126,65 +125,84 @@
 
   <article id="cmms" class="case dark">
     <div>
-      <span class="cap">Systems and operations</span>
-      <span class="where">Porotech, 2025 to now, self-proposed</span>
-      <h3>Asset management and CMMS for the whole site</h3>
-      <p>When I joined, maintenance records sat in Fiix and I was its only user. I extended an open-source asset register into the site’s maintenance system of record, and I’m the one who keeps it honest.</p>
+      <span class="cap">Software and systems</span>
+      <span class="where">Porotech, Oct 2025 to now, in daily use</span>
+      <h3>Poro CMMS: the maintenance system the whole site runs on</h3>
+      <p>Every machine on site needs planned maintenance, repairs, calibration and spare parts, and ISO 9001 wants a record of all of it. When I joined, that lived in Fiix with one user. I took Snipe-IT, an open-source IT asset register with little more than a hand-typed list of maintenance records, and over 13 months turned it into a full maintenance system. Engineers get their jobs from it, managers approve requests in it, and auditors read its history.</p>
       <ul>
-        <li>Work orders and ticketing, automated preventive maintenance schedules, a maintenance calendar, asset check-in and check-out, and dashboards.</li>
-        <li>A purchase request and approval workflow, giving procurement an auditable trail where there was no ERP.</li>
-        <li>Migrated the historical maintenance records from Fiix with a custom importer.</li>
-        <li>Calibration for the site’s instruments is scheduled and tracked here too.</li>
+        <li><b>Maintenance that plans itself.</b> Each asset has schedules that create work orders automatically, flag what is due or overdue, and show the coming months on a calendar and timeline. Parts used on a job come straight off stock.</li>
+        <li><b>The business side.</b> Requests go from manager approval to purchasing with notifications at each step, every delivery is booked in with cost and supplier, and our 3D-printed jigs live in a versioned parts register with bills of materials.</li>
+        <li><b>Run properly.</b> Docker on the company server, nightly backups, a REST API, history migrated from Fiix, and screens in English, Chinese and German. I’m also its heaviest user.</li>
       </ul>
     </div>
     <div class="side">
-      <h4>In numbers</h4>
-      <div class="metrics" style="margin-top:0">
-        <div class="metric"><b>1,600+</b><span>work orders tracked in the system</span></div>
-        <div class="metric"><b>80+</b><span>PM and calibration plans</span></div>
-        <div class="metric"><b>~580</b><span>work orders a year</span></div>
-        <div class="metric"><b>500+</b><span>closed by me since Sept 2025</span></div>
+      <h4>Snipe-IT out of the box, and now</h4>
+      <table class="ba">
+        <thead><tr><th scope="col"><span class="skip">Aspect</span></th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Planning</th><td>None</td><td>Schedules that raise work orders by themselves</td></tr>
+          <tr><th scope="row">Work orders</th><td>Hand-typed records</td><td>Full lifecycle with photos, parts and time</td></tr>
+          <tr><th scope="row">Requests</th><td>None</td><td>Approval, purchasing and notifications</td></tr>
+          <tr><th scope="row">Stock</th><td>Quantity edited by hand</td><td>Every delivery booked in</td></tr>
+          <tr><th scope="row">Parts</th><td>Flat list</td><td>Versioned parts with bills of materials</td></tr>
+          <tr><th scope="row">Dashboard</th><td>Fixed counters</td><td>Per-user, led by what’s overdue</td></tr>
+        </tbody>
+      </table>
+      <div class="metrics">
+        <div class="metric"><b>1,600+</b><span>work orders tracked</span></div>
+        <div class="metric"><b>80+</b><span>maintenance and calibration plans</span></div>
+        <div class="metric"><b>~29,000</b><span>lines added, 181 commits</span></div>
+        <div class="metric"><b>500+</b><span>work orders closed by me</span></div>
       </div>
     </div>
       <div class="shots one">
-      <figure><img src="assets/cmms-dashboard.webp" alt="Asset management and CMMS dashboard with asset status chart, work orders by status and a maintenance calendar, asset counts and calendar entries blurred" loading="lazy"><figcaption>The site dashboard. Asset counts and calendar entries blurred.</figcaption></figure>
-    </div>
-</article>
-
-  <article id="falcon" class="case dark">
-    <div>
-      <span class="cap">Deployment and training</span>
-      <span class="where">Novogene UK and Germany, 2022 to 2025</span>
-      <h3>Falcon 2.0 and 3.0 NGS automation lines</h3>
-      <p>Novogene builds its own automated sequencing-prep lines. I installed, commissioned and took live Falcon 2.0 in the UK and Falcon 3.0 in Germany, as the only automation engineer in Europe: hardware, network and software.</p>
-      <ul>
-        <li>Trained UK and German lab staff on both lines, more than 60 hours in total.</li>
-        <li>24/7 support for 10+ automation systems worldwide with teams in China and the US, about 200 cases a year.</li>
-        <li>Built a work-request system for a site that had none. It’s still in use.</li>
-        <li>Wrote Python tools that turned some manual tasks from hours into seconds.</li>
-      </ul>
-    </div>
-    <div class="side">
-      <img src="assets/lab.webp" alt="An automated NGS lab line with robotic modules behind a glass enclosure" loading="lazy" style="border-radius:10px">
+      <figure><img class="crop" src="assets/cmms-dashboard.webp" alt="Asset management and CMMS dashboard with asset status chart, work orders by status and a maintenance calendar, asset counts and calendar entries blurred" loading="lazy"><figcaption>The site dashboard. Asset counts and calendar entries blurred.</figcaption></figure>
     </div>
   </article>
 
-  <article id="robots" class="case">
+  <article id="ml" class="case dark">
     <div>
-      <span class="cap">Qualification and compliance</span>
-      <span class="where">Novogene UK, 2022 to 2025</span>
-      <h3>Lab robots: install, qualify, program</h3>
+      <span class="cap">Modelling and software</span>
+      <span class="where">Porotech, 2025 to 2026, internal web tool</span>
+      <h3>Process ML: predict a wafer’s result before the run</h3>
+      <p>Our porous-GaN etch has about two dozen settings, and how a wafer turns out (etch time, porosity, the optical response of the mirror it makes) is only known after the run. I built a web tool, trained on our production history, that predicts those results from the settings, shows which settings drive them, and works backwards from a target to settings that should hit it.</p>
       <ul>
-        <li>Installed and qualified (IQ/OQ) seven robotic systems: three Tecan MagniFlex units and four PreciseFlex 400 arms. Tecan manufacturer certification, 2024.</li>
-        <li>Wrote Beckman Biomek i7 methods and PerkinElmer JANUS protocols, and contributed to the MagniFlex control software.</li>
-        <li>Sole owner of the UK lab’s equipment under ISO 17025: procurement to disposal, calibration and traceability, equipment auditee for UKAS and HTA, Quality Lead and internal auditor.</li>
-        <li>Trained the German lab’s QA team in equipment management, measurement traceability and facility management.</li>
+        <li><b>Six tools in one app.</b> Single and batch prediction, a what-if explorer, an optimiser that searches for settings while holding known ones fixed, and training and model management so engineers can retrain on new data themselves.</li>
+        <li><b>Physics where the data runs out.</b> Etch time and porosity are trained with physical limits in the loss; the optical results start from a thin-film model of the mirror and the ML corrects what it misses. That keeps predictions sensible outside the training range.</li>
+        <li><b>Data it can trust.</b> Each wafer is weighted by how reliable its measurements are, and every prediction comes with a per-feature explanation.</li>
       </ul>
     </div>
     <div class="side">
-      <div class="metrics" style="margin-top:0">
-        <div class="metric"><b>7</b><span>systems through IQ/OQ</span></div>
-        <div class="metric"><b>4</b><span>robot platforms programmed</span></div>
+      <figure class="shot-one"><img src="assets/ml-dashboard.webp" alt="Process ML web tool showing eight prediction cards and a per-feature explanation chart, with parameter names and values blurred" loading="lazy"><figcaption>Prediction and explanation view. Parameter names and values blurred.</figcaption></figure>
+      <div class="metrics">
+        <div class="metric"><b>R² 0.97</b><span>on the key optical output</span></div>
+        <div class="metric"><b>4.0%</b><span>error 30% beyond the training range</span></div>
+        <div class="metric"><b>24 → 8</b><span>process inputs to predicted results</span></div>
+        <div class="metric"><b>6</b><span>tools in one web app</span></div>
+      </div>
+    </div>
+  </article>
+
+  <article id="ngs" class="case">
+    <div>
+      <span class="cap">Deployment and support</span>
+      <span class="where">Novogene UK and Germany, 2022 to 2025</span>
+      <h3>NGS automation: take it live, qualify it, keep it running</h3>
+      <p>Novogene sequences DNA for research customers, and the sample preparation before sequencing runs on lab automation: liquid-handling robots, plus robot arms that move plates between instruments. Falcon is Novogene’s own line that ties these into one system. As the only automation engineer in Europe, I brought Falcon 2.0 live in Cambridge and Falcon 3.0 in Germany, and looked after the UK robot fleet.</p>
+      <ul>
+        <li><b>Two lines taken live.</b> Installed and commissioned hardware, network and software, then trained the UK and German lab teams, more than 60 hours in total.</li>
+        <li><b>Seven robots qualified.</b> IQ/OQ on three Tecan MagniFlex units and four PreciseFlex 400 arms (Tecan-certified, 2024). Wrote Biomek i7 methods and JANUS protocols.</li>
+        <li><b>24/7 support.</b> One of three engineers on a global rota with China and the US for 10+ systems, about 200 cases a year, down to component-level repair.</li>
+        <li><b>Audit-ready.</b> Owned the UK lab’s equipment under ISO/IEC 17025 through UKAS and HTA audits, and built the site’s work-request system, still in use.</li>
+      </ul>
+    </div>
+    <div class="side">
+      <figure class="shot-one"><img src="assets/lab.webp" alt="An automated NGS lab line with liquid-handling robots on a lab bench" loading="lazy"><figcaption>One of the automated NGS lines</figcaption></figure>
+      <div class="metrics">
+        <div class="metric"><b>2</b><span>sites taken live</span></div>
+        <div class="metric"><b>7</b><span>robots through IQ/OQ</span></div>
+        <div class="metric"><b>13</b><span>systems from 4 vendors maintained</span></div>
+        <div class="metric"><b>~200</b><span>support cases a year</span></div>
       </div>
     </div>
   </article>
@@ -192,13 +210,13 @@
   <article id="current" class="case">
     <div>
       <span class="cap">Electronics</span>
-      <span class="where">Porotech, in use</span>
+      <span class="where">Porotech, 2026, in use</span>
       <h3>Etch endpoint current monitor</h3>
-      <p>Our electrochemical etch ends when the cell current decays. I built a small instrument on a Raspberry Pi Pico (RP2040) with an INA219 current sensor to catch that moment reliably.</p>
+      <p>Our electrochemical etch is finished when the cell current drops away, so operators need to see that drop clearly and record it. I designed a pocket-sized meter for it: a Raspberry Pi Pico (RP2040) with an INA219 current sensor, my own firmware and a desktop app.</p>
       <ul>
-        <li>Averaging and calibration bring the noise down to about ±0.24 mA RMS.</li>
-        <li>Streams data over USB or Wi-Fi (MQTT) to a real-time GUI.</li>
-        <li>Ships as a single-file installer that operators run themselves.</li>
+        <li><b>Clean signal.</b> Averaging and calibration in firmware bring the noise down to about ±0.24 mA RMS.</li>
+        <li><b>Live view.</b> Streams over USB, or over Wi-Fi through MQTT, to a real-time plotting app.</li>
+        <li><b>Easy to hand over.</b> Ships as a single-file installer that operators set up themselves.</li>
       </ul>
     </div>
     <div class="side">
@@ -206,25 +224,6 @@
       <div class="metrics">
         <div class="metric"><b>0.1 mA</b><span>resolution</span></div>
         <div class="metric"><b>±0.24 mA</b><span>RMS noise</span></div>
-      </div>
-    </div>
-  </article>
-
-  <article id="ml" class="case">
-    <div>
-      <span class="cap">Modelling</span>
-      <span class="where">Porotech, production data</span>
-      <h3>Physics-informed ML for process monitoring</h3>
-      <p>A model that predicts wafer outcomes from process settings, so we can spot drift and anomalies early instead of after the fact.</p>
-      <ul>
-        <li>XGBoost and ExtraTrees ensemble trained on production data: 24 process inputs to 8 outputs.</li>
-        <li>Five physical constraints written into the loss, so it behaves sensibly outside the training range.</li>
-      </ul>
-    </div>
-    <div class="side">
-      <div class="metrics" style="margin-top:0">
-        <div class="metric"><b>R² 0.97</b><span>on the key optical output</span></div>
-        <div class="metric"><b>4.0%</b><span>error 30% beyond the training range</span></div>
       </div>
     </div>
   </article>
