@@ -433,8 +433,10 @@ footer .wrap{padding-block:1.75rem;display:flex;justify-content:space-between;ga
 .toon .sec-head:has(.guide):not(.places *) h2{padding-bottom:1.4rem}
 .toon .sec-head .guide{margin-bottom:-3px}
 .hero-photo .guide{position:absolute;right:calc(100% - 3.2rem);bottom:-1.4rem;width:max-content}
-.hero-photo .guide .talk{max-width:9.5rem}
-.hero-photo .guide img{width:auto;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
+.hero-photo .guide{align-items:flex-end}
+.hero-photo .guide .talk{max-width:11.5rem;margin-bottom:.9rem}
+.hero-photo .guide .talk::after{top:.7rem}
+.toon .hero-photo .guide img{width:auto;height:12.7rem;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
 .toon #home{padding-bottom:2.5rem}
 .toon #running{padding-top:2rem}
 .hero-side{display:grid;gap:1.1rem;justify-items:end}
@@ -448,14 +450,16 @@ footer .wrap{padding-block:1.75rem;display:flex;justify-content:space-between;ga
 .guide.beside .talk{margin-top:2.6rem;max-width:none}
 .guide.beside .talk::after{right:auto;left:-8px;border-width:0 0 2.5px 2.5px}
 @media (max-width:64rem){.toon .place-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:52.01rem) and (max-width:72rem){.hero-photo .guide{flex-direction:column-reverse;align-items:center;right:auto;left:-3.5rem;gap:.3rem;bottom:-4.2rem}.hero-photo .guide .talk{max-width:none}.hero-photo .guide .talk::after{right:calc(50% - 6px);top:-8px;border-width:2.5px 0 0 2.5px}}
+@media (min-width:52.01rem) and (max-width:72rem){.hero-photo .guide{flex-direction:column-reverse;align-items:center;right:auto;left:-3.5rem;gap:.3rem;bottom:-4.2rem}.toon .hero-photo .guide .talk{max-width:12rem;margin:0}.hero-photo .guide .talk::after{right:calc(50% - 6px);top:-8px;border-width:2.5px 0 0 2.5px}}
 @media (max-width:52rem){
   .guide img{height:6.2rem}
   .toon .guide .talk{font-size:.88rem;max-width:13rem}
   .toon .snap{max-width:18rem}
   .hero-photo{margin-bottom:1.5rem}
   .hero-photo .guide{right:auto;left:.25rem;bottom:-2rem;flex-direction:row-reverse;gap:.5rem}
-  .toon .hero-photo .guide .talk{max-width:12rem}
+  .toon .hero-photo .guide .talk{max-width:12rem;margin-bottom:3.4rem}
+  .hero-photo .guide .talk::after{top:calc(50% - 6px)}
+  .toon .hero-photo .guide img{height:10.5rem}
   .toon .sec-head:has(.guide):not(.places *) h2{padding-bottom:0}
   .hero-photo .guide .talk::after{right:auto;left:-8px;border-width:0 0 2.5px 2.5px}
   .hero-side{justify-items:start}
