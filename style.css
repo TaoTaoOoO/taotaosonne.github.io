@@ -189,9 +189,9 @@ h4{font-size:1rem;margin:0 0 .25rem}
 /* timeline */
 .timeline{list-style:none;margin:0;padding:0;columns:2;column-gap:2.5rem}
 .timeline li{break-inside:avoid;display:grid;grid-template-columns:4.25rem minmax(0,1fr);gap:1rem;padding:.85rem 0;border-top:1px solid var(--mist);align-items:start}
-.timeline time{font-stretch:120%;font-weight:800;font-size:1.15rem;line-height:1.35;color:var(--pine)}
+.timeline time,.timeline .yr-next{font-stretch:120%;font-weight:800;font-size:1.15rem;line-height:1.35;color:var(--pine)}
 .timeline p{margin:0;font-size:.95rem}
-.timeline .place{color:var(--muted);font-size:.85rem;display:block}
+.timeline .aside{color:var(--muted);font-style:italic;display:block;margin-top:.1rem}
 
 /* doors */
 .doors{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
