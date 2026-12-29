@@ -401,3 +401,57 @@ footer .wrap{padding-block:1.75rem;display:flex;justify-content:space-between;ga
 }
 .shots.one img.crop{max-height:19rem;object-fit:cover;object-position:top}
 .sec-head .pride{width:1.8rem;height:1.2rem;border-radius:4px;box-shadow:0 1px 3px rgba(14,38,34,.25);flex:none;align-self:center;margin:0 auto 0 -1.1rem}
+
+/* toon skin: carries the comic's ink lines and the bear through Home and Life. Work stays plain. */
+.toon{--ink-line:3px solid var(--night)}
+.toon .facts li,.toon .panel,.toon .langs div,.toon .trio img,.toon .gallery figure,.toon .snap,.toon .door,.toon .contact-card,.toon .places,.toon .run img{border:var(--ink-line);border-radius:6px}
+.toon .hero-photo>img{border:4px solid var(--snow);border-radius:8px}
+.toon .trio img:nth-child(1){transform:rotate(-2deg)}
+.toon .trio img:nth-child(3){transform:rotate(2deg)}
+.toon .snap{margin:0;overflow:hidden;background:var(--paper);box-shadow:var(--shadow)}
+.toon .snap figcaption,.toon .gallery figcaption{font-family:var(--sans);font-style:normal;font-size:.9rem;line-height:1.35;color:var(--ink);padding:.5rem .7rem}
+.toon .snap figcaption{border-bottom:var(--ink-line)}
+.toon .snap img{border-radius:0;box-shadow:none;max-width:none}
+.toon .gallery figcaption{border-top:var(--ink-line)}
+.toon .gallery img{height:auto}
+.toon .music li{border:2.5px solid rgba(243,245,242,.45);border-radius:6px}
+.toon .music li:hover{border-color:var(--aurora)}
+.toon .pace .bar{height:12px;border:2px solid var(--night);border-radius:3px;background:var(--aurora)}
+.toon .pace{grid-template-columns:3.2rem minmax(0,1fr) 6.6rem}
+/* the bear and what it says */
+.guide{display:flex;align-items:flex-start;gap:.9rem}
+.guide img{width:auto;height:7.5rem;flex:none}
+.toon .guide .talk{position:relative;isolation:isolate;margin:.4rem 0 0;max-width:15rem;padding:.45rem .85rem;background:#fff;color:var(--night);border:2.5px solid var(--night);border-radius:16px;font-size:.95rem;font-weight:650;line-height:1.25;text-align:center;text-wrap:balance}
+.guide .talk::after{content:"";z-index:-1;position:absolute;right:-8px;top:calc(50% - 6px);width:12px;height:12px;background:#fff;border:solid var(--night);border-width:2.5px 2.5px 0 0;transform:rotate(45deg) skew(14deg,14deg)}
+.toon .sec-head:has(.guide){align-items:flex-end}
+.toon .sec-head:has(.guide):not(.places *){margin-bottom:0}
+.toon .sec-head:has(.guide):not(.places *) h2{padding-bottom:1.4rem}
+.toon .sec-head .guide{margin-bottom:-3px}
+.hero-photo .guide{position:absolute;right:calc(100% - 3.2rem);bottom:-1.4rem;width:max-content}
+.hero-photo .guide .talk{max-width:9.5rem}
+.hero-photo .guide img{width:auto;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
+.toon #home{padding-bottom:2.5rem}
+.toon #running{padding-top:2rem}
+.hero-side{display:grid;gap:1.1rem;justify-items:end}
+.hero-side .guide img{height:8.5rem}
+.contact-intro .guide{margin-top:1.75rem;flex-direction:row-reverse;justify-content:flex-end}
+.contact-intro .guide .talk::after{right:auto;left:-8px;border-width:0 0 2.5px 2.5px}
+.contact-intro .guide img{height:8.5rem}
+@media (min-width:52.01rem) and (max-width:72rem){.hero-photo .guide{flex-direction:column-reverse;align-items:center;right:auto;left:-3.5rem;gap:.3rem;bottom:-4.2rem}.hero-photo .guide .talk{max-width:none}.hero-photo .guide .talk::after{right:calc(50% - 6px);top:-8px;border-width:2.5px 0 0 2.5px}}
+@media (max-width:52rem){
+  .guide img{height:6.2rem}
+  .toon .guide .talk{font-size:.88rem;max-width:13rem}
+  .toon .snap{max-width:18rem}
+  .hero-photo{margin-bottom:1.5rem}
+  .hero-photo .guide{right:auto;left:.25rem;bottom:-2rem;flex-direction:row-reverse;gap:.5rem}
+  .toon .hero-photo .guide .talk{max-width:12rem}
+  .toon .sec-head:has(.guide):not(.places *) h2{padding-bottom:0}
+  .hero-photo .guide .talk::after{right:auto;left:-8px;border-width:0 0 2.5px 2.5px}
+  .hero-side{justify-items:start}
+}
+@media (max-width:36rem){
+  .gallery{columns:2;column-gap:.6rem}
+  .gallery figure{margin-bottom:.6rem}
+  .toon .gallery figcaption{font-size:.8rem;padding:.4rem .5rem}
+}
+/* end toon */

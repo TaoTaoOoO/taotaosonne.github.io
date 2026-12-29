@@ -18,9 +18,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
-<body>
+<body class="toon">
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="top-bar">
@@ -41,6 +41,8 @@
       <h1>Life</h1>
       <p>Traveller, runner, engineer. Cook and singer, maybe. I grew up where winter means real snow, and I still go looking for it.</p>
     </div>
+    <div class="hero-side">
+    <div class="guide "><p class="talk">Cook, yes. Singer, ask the shower.</p><img src="assets/journey/bear-chef.svg" width="184" height="150" alt="A polar bear in a chef’s hat frying an egg and singing into a microphone"></div>
     <nav class="jump" aria-label="On this page">
       <a href="#home">Hometown</a>
       <a href="#running">Running</a>
@@ -49,6 +51,7 @@
       <a href="#photos">Photos</a>
       <a href="#languages">Languages</a>
     </nav>
+    </div>
   </div>
 </div>
 
@@ -58,7 +61,7 @@
     <div>
       <h2 id="home-h">Where I’m from</h2>
       <p>Erguna is a small city in Hulunbuir, in the far north-east of Inner Mongolia. The Argun River that runs past it is the border with Russia.</p>
-      <p>Summer there is grassland, wetland and birch forest. Winter is long, white and properly cold. It’s why snow is still my favourite weather.</p>
+      <p>Summer there is grassland, wetland and birch forest, for about five minutes. Winter is long, white and properly cold. Snow is still my favourite weather, which may explain the bear.</p>
     </div>
     <div class="trio">
       <img src="assets/birch.webp" alt="Looking straight up at white birch trunks against a blue sky" loading="lazy">
@@ -74,11 +77,11 @@
       <img src="assets/halfmarathon.webp" alt="Tao in a neon running shirt with a race number at his first half marathon" loading="lazy">
       <div>
         <h3 id="run-h">Running</h3>
-        <p>Mostly 5 to 10 km, averaging under 5:30 per km. My first half marathon, in 2019, took 1:46.</p>
+        <p>Mostly 5 to 10 km, averaging under 5:30 per km. My first half marathon, in 2019, took 1:46. I may have mentioned it.</p>
         <div class="paces" role="list" aria-label="Typical paces per kilometre">
-          <div class="pace" role="listitem"><b>4:30</b><div class="bar" style="width:100%"></div><span>fast days</span></div>
+          <div class="pace" role="listitem"><b>4:30</b><div class="bar" style="width:100%"></div><span>showing off</span></div>
           <div class="pace" role="listitem"><b>5:30</b><div class="bar" style="width:72%"></div><span>most days</span></div>
-          <div class="pace" role="listitem"><b>6:30</b><div class="bar" style="width:52%;opacity:.5"></div><span>zone 2</span></div>
+          <div class="pace" role="listitem"><b>6:30</b><div class="bar" style="width:52%;opacity:.5"></div><span>zone 2, honest</span></div>
         </div>
       </div>
     </div>
@@ -96,7 +99,7 @@
 
 <section id="places" class="wrap tight" aria-labelledby="places-h">
   <div class="places">
-    <div class="sec-head"><h2 id="places-h">Places I’ve been</h2><p>6 countries so far, and a lot of Scotland.</p></div>
+    <div class="sec-head"><h2 id="places-h">Places I’ve been</h2><div class="guide "><p class="talk">6 countries so far, and a lot of Scotland.</p><img src="assets/journey/bear-pack.svg" width="120" height="130" alt="A polar bear with a backpack reading a map"></div></div>
     <div class="places-map">
       <svg viewBox="0 -24 1140 310" role="img" aria-labelledby="places-title">
         <title id="places-title">Map of places Tao has visited across Britain, Europe, Morocco and China</title>
@@ -118,7 +121,7 @@
 
 <section id="music" class="dark-band" aria-labelledby="music-h">
   <div class="wrap">
-    <div class="sec-head"><h2 id="music-h">On repeat</h2><p>Mostly strings, piano and big cinematic sound, with one German rapper for balance.</p></div>
+    <div class="sec-head"><h2 id="music-h">On repeat</h2><div class="guide "><p class="talk">Strings, piano, big cinema sound. And one German rapper, for balance.</p><img src="assets/journey/bear-music.svg" width="150" height="130" alt="A polar bear dancing with headphones on"></div></div>
     <ul class="music">
       <li><a href="https://youtu.be/g65oWFMSoK0" target="_blank" rel="noopener"><b>Mari Samuelsen</b><span>Vivaldi, “Summer”</span><em>Listen on YouTube</em></a></li>
       <li><a href="https://youtu.be/p0tBS_IAX-M" target="_blank" rel="noopener"><b>The Piano Guys</b><span>Arwen’s Vigil</span><em>Listen on YouTube</em></a></li>
@@ -131,23 +134,23 @@
 </section>
 
 <section id="photos" class="wrap" aria-labelledby="photo-h">
-  <div class="sec-head"><h2 id="photo-h">Photos</h2><p>Taken on my phone, from the far north of China to the south of Europe.</p></div>
+  <div class="sec-head"><h2 id="photo-h">Photos</h2><div class="guide "><p class="talk">All shot on my phone. You’re welcome.</p><img src="assets/journey/bear-photo.svg" width="120" height="130" alt="A polar bear taking a photo with a phone"></div></div>
   <div class="gallery">
-    <figure><img src="assets/kelvingrove.webp" alt="Kelvingrove Art Gallery lit red at dusk" loading="lazy"><figcaption>Kelvingrove, Glasgow</figcaption></figure>
-    <figure><img src="assets/munich-rathaus.webp" alt="Munich's Neues Rathaus lit up at night" loading="lazy"><figcaption>Marienplatz, Munich</figcaption></figure>
-    <figure><img src="assets/venice.webp" alt="Boats on the Grand Canal in Venice" loading="lazy"><figcaption>Venice</figcaption></figure>
-    <figure><img src="assets/sunset.webp" alt="An orange sun setting over dark hills and a river" loading="lazy"></figure>
-    <figure><img src="assets/edinburgh.webp" alt="Edinburgh Castle above the Ross Fountain" loading="lazy"><figcaption>Edinburgh</figcaption></figure>
-    <figure><img src="assets/desert.webp" alt="Sand dunes with the shadows of a camel caravan" loading="lazy"></figure>
-    <figure><img src="assets/colosseum.webp" alt="The Colosseum lit at night" loading="lazy"><figcaption>Rome</figcaption></figure>
-    <figure><img src="assets/munich-roofs.webp" alt="Red rooftops of Munich seen from above" loading="lazy"><figcaption>Munich from above</figcaption></figure>
-    <figure><img src="assets/chipmunk.webp" alt="A chipmunk on a wooden boardwalk among autumn leaves" loading="lazy"></figure>
-    <figure><img src="assets/lavender.webp" alt="Rows of lavender under a cloudy sky" loading="lazy"></figure>
-    <figure><img src="assets/reflection.webp" alt="Clouds reflected in a still river at sunset" loading="lazy"></figure>
-    <figure><img src="assets/bangkok.webp" alt="Gilded statues along a temple wall" loading="lazy"></figure>
-    <figure><img src="assets/forest.webp" alt="Looking up at a tall pine forest" loading="lazy"></figure>
-    <figure><img src="assets/rainbow.webp" alt="A rainbow over terraced houses under a pink sky" loading="lazy"></figure>
-    <figure><img src="assets/sea.webp" alt="Calm blue sea with islands on the horizon, framed by a branch" loading="lazy"></figure>
+    <figure><img src="assets/kelvingrove.webp" alt="Kelvingrove Art Gallery lit red at dusk" width="746" height="629" loading="lazy"><figcaption>Kelvingrove, Glasgow, dressed up in red</figcaption></figure>
+    <figure><img src="assets/lavender.webp" alt="Rows of lavender under a cloudy sky" width="849" height="653" loading="lazy"><figcaption>Purple, as far as the eye can see</figcaption></figure>
+    <figure><img src="assets/edinburgh.webp" alt="Edinburgh Castle above the Ross Fountain" width="494" height="648" loading="lazy"><figcaption>Edinburgh. The castle has the better view.</figcaption></figure>
+    <figure><img src="assets/sea.webp" alt="Calm blue sea with islands on the horizon, framed by a branch" width="871" height="654" loading="lazy"><figcaption>Blue, and it knows it</figcaption></figure>
+    <figure><img src="assets/bangkok.webp" alt="Gilded statues along a temple wall" width="866" height="651" loading="lazy"><figcaption>Gold, gold, and a little more gold</figcaption></figure>
+    <figure><img src="assets/chipmunk.webp" alt="A chipmunk on a wooden boardwalk among autumn leaves" width="609" height="519" loading="lazy"><figcaption>Would not sign the release form</figcaption></figure>
+    <figure><img src="assets/colosseum.webp" alt="The Colosseum lit at night" width="667" height="607" loading="lazy"><figcaption>Rome. Still a bit of a fixer-upper.</figcaption></figure>
+    <figure><img src="assets/venice.webp" alt="Boats on the Grand Canal in Venice" width="702" height="643" loading="lazy"><figcaption>Venice. Parking is a nightmare.</figcaption></figure>
+    <figure><img src="assets/rainbow.webp" alt="A rainbow over terraced houses under a pink sky" width="699" height="650" loading="lazy"><figcaption>Subtle, isn’t it?</figcaption></figure>
+    <figure><img src="assets/munich-rathaus.webp" alt="Munich's Neues Rathaus lit up at night" width="802" height="648" loading="lazy"><figcaption>Marienplatz, Munich. Ice cream nearby.</figcaption></figure>
+    <figure><img src="assets/forest.webp" alt="Looking up at a tall pine forest" width="798" height="659" loading="lazy"><figcaption>The trees won this one</figcaption></figure>
+    <figure><img src="assets/sunset.webp" alt="An orange sun setting over dark hills and a river" width="731" height="654" loading="lazy"><figcaption>The sun, showing off</figcaption></figure>
+    <figure><img src="assets/munich-roofs.webp" alt="Red rooftops of Munich seen from above" width="698" height="649" loading="lazy"><figcaption>Munich from above. Still looking for ice cream.</figcaption></figure>
+    <figure><img src="assets/reflection.webp" alt="Clouds reflected in a still river at sunset" width="706" height="665" loading="lazy"><figcaption>Two skies for the price of one</figcaption></figure>
+    <figure><img src="assets/desert.webp" alt="Sand dunes with the shadows of a camel caravan" width="787" height="650" loading="lazy"><figcaption>Spot the camels</figcaption></figure>
   </div>
 </section>
 
@@ -155,8 +158,8 @@
   <div class="sec-head"><h2 id="lang-h">Languages</h2></div>
   <div class="langs">
     <div><b>Chinese</b><p>Native</p></div>
-    <div><b>English</b><p>Fluent. I’ve lived in it since 2021.</p></div>
-    <div><b>German</b><p>Learning. <span class="de" lang="de">Ich habe gern zwei Kugeln Eis, bitte.</span></p></div>
+    <div><b>English</b><p>Fluent. I’ve lived in it since 2021, Glasgow included.</p></div>
+    <div><b>German</b><p>Learning, one scoop at a time. <span class="de" lang="de">Ich hätte gern zwei Kugeln Eis, bitte.</span></p></div>
   </div>
   <div class="next">
     <a href="index.html#contact">Get in touch</a>
