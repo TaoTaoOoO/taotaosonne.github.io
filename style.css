@@ -180,7 +180,8 @@ h4{font-size:1rem;margin:0 0 .25rem}
 /* about + facts */
 .about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:2.5rem;align-items:start}
 .about img{border-radius:14px;aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:var(--shadow-lift)}
-.about .intro{font-size:1.15rem;line-height:1.55;margin:0 0 1.5rem;max-width:42rem}
+.about .intro{font-size:1.1rem;line-height:1.6;margin:0 0 1.5rem;max-width:44rem}
+.about .intro p{margin:0 0 .9rem}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:0;padding:0;list-style:none}
 .facts li{padding:.9rem 1rem;border-radius:10px;background:var(--paper);box-shadow:var(--shadow)}
 .facts .k{display:block;color:var(--muted);font-size:.82rem;font-weight:600;margin-bottom:.15rem}
