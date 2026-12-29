@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,10 +40,9 @@
     <div>
       <h1>Work</h1>
       <p>Equipment and automation engineer with a computer science background. I install, qualify, maintain and repair equipment, and build the instruments and software a site is missing. Four-plus years across a genomics laboratory and a microLED semiconductor fab.</p>
-      <div class="actions cv-top"><a class="btn solid" href="TaoSun_CV.pdf" download>Download CV (PDF)</a></div>
     </div>
     <div class="hero-side toon">
-    <div class="guide"><p class="talk">This is my serious face.</p><img src="assets/journey/bear-serious.svg" width="130" height="130" alt="A polar bear in a suit, tie and glasses holding a clipboard"></div>
+    <div class="guide"><div class="talk"><p>This is my serious face. And this is my serious paperwork.</p><a class="btn solid" href="TaoSun_CV.pdf?v=2" download="TaoSun_CV.pdf">Download CV</a></div><img src="assets/journey/bear-serious.svg" width="130" height="130" alt="A polar bear in a suit, tie and glasses holding a clipboard"></div>
     <nav class="jump" aria-label="On this page">
       <a href="#autoom">AutoOM</a>
       <a href="#wmm">Wafer maps</a>
@@ -71,8 +70,8 @@
       <p>Every wafer we make is measured before and after etching: white light is shone onto 25 points, and the reflected spectrum gives the thickness of the layers. This was originally done by hand, with a technician focusing the microscope at each point. The automated rig I inherited could collect spectra but couldn’t focus, so it took no photos and still needed an engineer to operate it. I rebuilt it end to end: controller, firmware, operator software and a new fine-focus axis. Now an operator loads a wafer and presses Start, and a thickness and a photo for every point go straight to the company database.</p>
       <ul>
         <li><b>Diagnosed the original faults.</b> A communication timeout that only appeared in the packaged software, and about 300 motor steps of gear backlash. I compensated for the backlash in firmware by always approaching a position from the same direction.</li>
-        <li><b>Rebuilt the hardware for about £100.</b> One enclosed controller replaced three separate Arduinos. I wrote its firmware, added a motorised fine-focus axis, and fitted a second, independent crash sensor to protect the lens and the wafer.</li>
-        <li><b>Wrote the operator software.</b> At each point it focuses automatically, records the spectrum at the best height, takes a photo, calculates the thickness and uploads everything to PostgreSQL. Across more than 3,000 production points, 99.9% of spectra fell within the focus range where thickness shifts by less than 0.2%.</li>
+        <li><b>Rebuilt the hardware for about £100.</b> One enclosed controller replaced three separate Arduinos. I developed its firmware, added a motorised fine-focus axis, and fitted a second, independent crash sensor to protect the lens and the wafer.</li>
+        <li><b>Developed the operator software.</b> At each point it focuses automatically, records the spectrum at the best height, takes a photo, calculates the thickness and uploads everything to PostgreSQL. Across more than 3,000 production points, 99.9% of spectra fell within the focus range where thickness shifts by less than 0.2%.</li>
       </ul>
     </div>
     <div class="side">
@@ -106,7 +105,7 @@
       <span class="cap">Metrology and data</span>
       <span class="where">Porotech, 2026, built on AutoOM</span>
       <h3>Wafer Mapping Master: whole-wafer thickness maps on the same rig</h3>
-      <p>AutoOM’s 25 points characterise a wafer overall, but they can miss local problems such as a damaged edge or an unevenly etched patch. I wrote a second program for the same hardware that scans the whole wafer in rings, about 7,700 spectra at 2 mm spacing, and turns them into a full thickness map in about 20 minutes.</p>
+      <p>AutoOM’s 25 points characterise a wafer overall, but they can miss local problems such as a damaged edge or an unevenly etched patch. I developed a second program for the same hardware that scans the whole wafer in rings, about 7,700 spectra at 2 mm spacing, and turns them into a full thickness map in about 20 minutes.</p>
       <ul>
         <li><b>Stays in focus across the wafer.</b> It first measures the surface height at 13 points, then follows that surface during the scan. Even a large focus error shifts the thickness by under 0.2%.</li>
         <li><b>Validated against a commercial mapper.</b> The maps agree (r = 0.947), and ours reaches 6 mm further towards the edge (Ø196 vs Ø184 mm), so it also captures damage at the very edge.</li>
@@ -166,20 +165,20 @@
       <span class="cap">Modelling and software</span>
       <span class="where">Porotech, 2026, internal web tool</span>
       <h3>Process ML: predicting wafer results before the run</h3>
-      <p>Our porous-GaN etch has about two dozen settings, and how a wafer turns out (etch time, porosity, the optical response of the mirror it makes) is only known after the run. I built a web tool, trained on our production history, that predicts those results from the settings, shows which settings drive them, and works backwards from a target to recommended settings.</p>
+      <p>How a wafer turns out after our porous-GaN etch (etch time, porosity and the optical response of the mirror it forms) is only known after the run. I built a web tool, trained on our production history, that predicts those results from 19 inputs describing the wafer and the etch, shows which inputs drive them, and works backwards from a target to recommended settings.</p>
       <ul>
-        <li><b>Six tools in one app.</b> Single and batch prediction, a what-if explorer, an optimiser that searches for settings while holding known ones fixed, and training and model management so engineers can retrain on new data themselves.</li>
-        <li><b>Physics-informed.</b> Etch time and porosity are trained with physical limits in the loss; the optical results start from a thin-film model of the mirror and the ML model corrects the residual. This keeps predictions physically plausible outside the training range.</li>
-        <li><b>Weighted data, explainable results.</b> Each wafer is weighted by how reliable its measurements are, and every prediction comes with a per-feature explanation.</li>
+        <li><b>Six functions in one app.</b> Single and batch prediction, a what-if explorer, an optimiser that searches for settings while holding known ones fixed, and model training and management so engineers can retrain on new data themselves.</li>
+        <li><b>Physics first, ML on the residual.</b> For the optical results, a transfer-matrix model of the mirror provides the theoretical baseline, and an XGBoost–ExtraTrees ensemble learns only what the theory misses. Each training run is also checked against physical limits and etch laws.</li>
+        <li><b>A choice of models.</b> XGBoost, ExtraTrees, random forest, gradient boosting and PyTorch networks can be trained and compared on the same data, with per-feature explanations (SHAP) for each prediction.</li>
       </ul>
     </div>
     <div class="side">
       <figure class="shot-one"><img src="assets/ml-dashboard.webp" alt="Process ML web tool showing eight prediction cards and a per-feature explanation chart, with parameter names and values blurred" loading="lazy"><figcaption>Prediction and explanation view. Parameter names and values blurred.</figcaption></figure>
       <div class="metrics">
-        <div class="metric"><b>R² 0.97</b><span>on the key optical output</span></div>
+        <div class="metric"><b>0.93–0.97</b><span>R² for porosity and mean optical results, held-out data</span></div>
         <div class="metric"><b>4.0%</b><span>error 30% beyond the training range</span></div>
-        <div class="metric"><b>24 → 8</b><span>process inputs to predicted results</span></div>
-        <div class="metric"><b>6</b><span>tools in one web app</span></div>
+        <div class="metric"><b>19 → 8</b><span>inputs to predicted results</span></div>
+        <div class="metric"><b>6</b><span>functions in one web app</span></div>
       </div>
     </div>
   </article>
@@ -213,7 +212,7 @@
       <span class="cap">Electronics</span>
       <span class="where">Porotech, in use</span>
       <h3>Etch endpoint current monitor</h3>
-      <p>Our electrochemical etch is complete when the cell current decays, so operators need to see and record that point clearly. I designed a compact current meter for the job: a Raspberry Pi Pico (RP2040) with an INA219 current sensor, my own firmware and a desktop app.</p>
+      <p>Our electrochemical etch is complete when the cell current decays, so operators need to see and record that point clearly. I designed a compact current meter for the job: a Raspberry Pi Pico (RP2040) with an INA219 current sensor, with custom firmware and a desktop app.</p>
       <ul>
         <li><b>Clean signal.</b> Averaging and calibration in firmware bring the noise down to about ±0.24 mA RMS.</li>
         <li><b>Live view.</b> Streams over USB, or over Wi-Fi through MQTT, to a real-time plotting app.</li>
@@ -276,7 +275,7 @@
   <div class="skills">
     <div><h4>Equipment</h4><p>Preventive maintenance, calibration and traceability, IQ/OQ, fault finding, facilities, ISO/IEC 17025 and ISO 9001</p></div>
     <div><h4>Automation</h4><p>Tecan, Beckman Biomek i7, PerkinElmer JANUS, PreciseFlex arms, ROS, stepper and motion control, RP2040, Arduino, STM32</p></div>
-    <div><h4>Software</h4><p>Python, SQL and PostgreSQL, Java, C, operator GUIs, MQTT, CMMS and asset systems, scikit-learn, XGBoost, Docker</p></div>
+    <div><h4>Software</h4><p>Python, SQL and PostgreSQL, Java, C, operator GUIs, MQTT, CMMS and asset systems, scikit-learn, XGBoost, PyTorch, Docker</p></div>
     <div><h4>Operations</h4><p>Project management (PMP), daily operations, internal audits, procurement from quote to invoice, training</p></div>
   </div>
 </section>
@@ -289,7 +288,7 @@
     <div><b>Certifications</b><span>PMP, valid to 2029</span><p>Tecan MagniFlex manufacturer certification (2024). Forklift (RTITB). Full UK driving licence.</p></div>
   </div>
   <div class="next">
-    <a href="TaoSun_CV.pdf" download>Download my CV</a>
+    <a href="TaoSun_CV.pdf?v=2" download="TaoSun_CV.pdf">Download my CV</a>
     <a href="life.html">Next: Life</a>
   </div>
 </section>
