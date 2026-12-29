@@ -399,7 +399,11 @@ footer .wrap{padding-block:1.75rem;display:flex;justify-content:space-between;ga
   .route text .yr{display:none}
   .places-map text{font-size:26px}
 }
-.shots.one img.crop{max-height:19rem;object-fit:cover;object-position:top}
+.cv-top{margin-top:1.4rem}
+@media (max-width:36rem){.metric{padding:.75rem .8rem}.metric b{font-size:1.15rem}.case p,.case li,.role li{font-size:.96rem}}
+.shots.one img.crop{aspect-ratio:1072/222;object-fit:cover;object-position:top}
+@media (max-width:52rem){.shots.one img.crop{aspect-ratio:auto}}
+#current .shot-one img{aspect-ratio:16/10;object-fit:cover;object-position:50% 80%}
 
 /* toon skin: carries the comic's ink lines and the bear through Home and Life. Work stays plain. */
 .toon{--ink-line:3px solid var(--night)}

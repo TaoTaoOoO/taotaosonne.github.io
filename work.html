@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,10 +39,11 @@
   <div class="wrap page-hero">
     <div>
       <h1>Work</h1>
-      <p>I look after equipment end to end: install, qualify, maintain, calibrate, fix, and when it’s worth it, redesign. Four-plus years across a genomics lab and a semiconductor fab, after a computer science degree at a military university.</p>
+      <p>Equipment and automation engineer with a computer science background. I install, qualify, maintain and repair equipment, and build the instruments and software a site is missing. Four-plus years across a genomics laboratory and a microLED semiconductor fab.</p>
+      <div class="actions cv-top"><a class="btn solid" href="TaoSun_CV.pdf" download>Download CV (PDF)</a></div>
     </div>
-    <div>
-    <div class="actions" style="justify-content:flex-end;margin-bottom:1rem"><a class="btn solid" href="TaoSun_CV.pdf" download>Download CV (PDF)</a></div>
+    <div class="hero-side toon">
+    <div class="guide"><p class="talk">This is my serious face.</p><img src="assets/journey/bear-serious.svg" width="130" height="130" alt="A polar bear in a suit, tie and glasses holding a clipboard"></div>
     <nav class="jump" aria-label="On this page">
       <a href="#autoom">AutoOM</a>
       <a href="#wmm">Wafer maps</a>
@@ -60,18 +61,18 @@
 
 <main id="main">
 <section class="wrap" aria-labelledby="proj-h">
-  <div class="sec-head"><h2 id="proj-h">Projects</h2><p>What I built, what it’s for and what it changed. The first four are the main ones.</p></div>
+  <div class="sec-head"><h2 id="proj-h">Projects</h2><p>What each one is for, what I built and what changed.</p></div>
 
   <article id="autoom" class="case dark">
     <div>
       <span class="cap">Building instruments</span>
       <span class="where">Porotech, 2026, in production</span>
       <h3>AutoOM: a microscope that measures every production wafer by itself</h3>
-      <p>Every wafer we make is measured before and after etching: white light is shone onto 25 points, and the reflected spectrum gives the thickness of the layers. This used to be done by hand, with a technician focusing the microscope at each point. The automated rig I inherited could collect spectra but couldn’t focus, so it took no photos and still needed an engineer to drive it. I rebuilt it end to end: controller, firmware, operator software and a new fine-focus axis. Now an operator loads a wafer and presses Start, and every point gets a thickness and a photo, sent straight to the company database.</p>
+      <p>Every wafer we make is measured before and after etching: white light is shone onto 25 points, and the reflected spectrum gives the thickness of the layers. This was originally done by hand, with a technician focusing the microscope at each point. The automated rig I inherited could collect spectra but couldn’t focus, so it took no photos and still needed an engineer to operate it. I rebuilt it end to end: controller, firmware, operator software and a new fine-focus axis. Now an operator loads a wafer and presses Start, and a thickness and a photo for every point go straight to the company database.</p>
       <ul>
-        <li><b>Found why the old rig failed.</b> A communication timeout that only appeared in the packaged software, and about 300 motor steps of slack in the gears. I cancelled the slack in firmware by always approaching a position from the same direction.</li>
-        <li><b>Rebuilt the hardware for about £100.</b> One enclosed controller replaced three loose Arduinos. I wrote its firmware, added a motorised fine-focus axis, and fitted a second, independent crash sensor so the lens can’t hit the wafer.</li>
-        <li><b>Wrote the operator software.</b> At each point it finds focus by itself, takes the spectrum at the best height, takes a photo, calculates the thickness and uploads it all to PostgreSQL. Across over 3,000 production points, 99.9% of spectra were taken close enough to focus that the thickness is off by less than 0.2%.</li>
+        <li><b>Diagnosed the original faults.</b> A communication timeout that only appeared in the packaged software, and about 300 motor steps of gear backlash. I compensated for the backlash in firmware by always approaching a position from the same direction.</li>
+        <li><b>Rebuilt the hardware for about £100.</b> One enclosed controller replaced three separate Arduinos. I wrote its firmware, added a motorised fine-focus axis, and fitted a second, independent crash sensor to protect the lens and the wafer.</li>
+        <li><b>Wrote the operator software.</b> At each point it focuses automatically, records the spectrum at the best height, takes a photo, calculates the thickness and uploads everything to PostgreSQL. Across more than 3,000 production points, 99.9% of spectra fell within the focus range where thickness shifts by less than 0.2%.</li>
       </ul>
     </div>
     <div class="side">
@@ -80,45 +81,45 @@
         <thead><tr><th scope="col"><span class="skip">Aspect</span></th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
         <tbody>
           <tr><th scope="row">Measurement</th><td>Technicians focused by hand; the first automated rig took spectra only</td><td>Focus, spectrum, photo and thickness at every point</td></tr>
-          <tr><th scope="row">Who runs it</th><td>An engineer, from the command line</td><td>Any operator, one button</td></tr>
-          <tr><th scope="row">Hardware</th><td>Three loose Arduinos, 3 axes</td><td>One enclosed controller, 4 axes with motorised fine focus</td></tr>
+          <tr><th scope="row">Who runs it</th><td>An engineer, from the command line</td><td>Any operator, with one button</td></tr>
+          <tr><th scope="row">Hardware</th><td>Three separate Arduinos, 3 axes</td><td>One enclosed controller, 4 axes with motorised fine focus</td></tr>
           <tr><th scope="row">Crash protection</th><td>Nothing at the top of travel</td><td>Two independent sensors</td></tr>
           <tr><th scope="row">Data</th><td>Files on one PC</td><td>Company database</td></tr>
         </tbody>
       </table>
       <div class="metrics">
-        <div class="metric"><b>6–15 min</b><span>per wafer, unattended</span></div>
+        <div class="metric"><b>6–15 min</b><span>per wafer, unattended</span></div>
         <div class="metric"><b>99.9%</b><span>of 3,000+ production points measured in focus</span></div>
         <div class="metric"><b>25</b><span>points, each with thickness and photo</span></div>
         <div class="metric"><b>~£100</b><span>hardware for the rebuild</span></div>
       </div>
     </div>
       <div class="shots">
-      <figure><img src="assets/autoom-gui.webp" alt="AutoOM software: wafer map of 25 measurement points, live camera view, reflectance spectrum and Z focus sweep on one screen" loading="lazy"><figcaption>The operator GUI I wrote: wafer map, live camera, spectrum and focus sweep on one screen (demo mode)</figcaption></figure>
-      <figure><img src="assets/autoom-controller.webp" alt="Open black enclosure with a stepper controller board, wiring, power supply and cooling fan" loading="lazy"><figcaption>The controller box I built to replace three loose Arduinos</figcaption></figure>
-      <figure><img src="assets/autoom-camera.webp" alt="Microscope camera image of a wafer surface in blue tones" loading="lazy"><figcaption>An autofocused photo, taken at every point</figcaption></figure>
+      <figure><img src="assets/autoom-gui.webp" alt="AutoOM software: wafer map of 25 measurement points, live camera view, reflectance spectrum and Z focus sweep on one screen" loading="lazy"><figcaption>The operator software: wafer map, live camera, spectrum and focus sweep on one screen (demo mode)</figcaption></figure>
+      <figure><img src="assets/autoom-controller.webp" alt="Open black enclosure with a stepper controller board, wiring, power supply and cooling fan" loading="lazy"><figcaption>The controller that replaced three separate Arduinos</figcaption></figure>
+      <figure><img src="assets/autoom-camera.webp?v=2" alt="Microscope camera image of a wafer surface in blue tones" loading="lazy"><figcaption>An autofocused photo, taken at every point</figcaption></figure>
     </div>
 </article>
 
   <article id="wmm" class="case dark">
     <div>
       <span class="cap">Metrology and data</span>
-      <span class="where">Porotech, 2026, forked from AutoOM</span>
+      <span class="where">Porotech, 2026, built on AutoOM</span>
       <h3>Wafer Mapping Master: whole-wafer thickness maps on the same rig</h3>
-      <p>25 points give the average, but they don’t show where a wafer goes wrong, such as a damaged edge or a patch that etched unevenly. I wrote a second program for the same hardware. It scans the whole wafer in rings, about 7,700 spectra at 2 mm spacing, and turns them into a full thickness map in about 20 minutes.</p>
+      <p>AutoOM’s 25 points characterise a wafer overall, but they can miss local problems such as a damaged edge or an unevenly etched patch. I wrote a second program for the same hardware that scans the whole wafer in rings, about 7,700 spectra at 2 mm spacing, and turns them into a full thickness map in about 20 minutes.</p>
       <ul>
         <li><b>Stays in focus across the wafer.</b> It first measures the surface height at 13 points, then follows that surface during the scan. Even a large focus error shifts the thickness by under 0.2%.</li>
-        <li><b>Checked against a commercial mapper.</b> The maps agree (r = 0.947), and ours reaches 6 mm further towards the edge (Ø196 vs Ø184 mm), so it shows edge damage the commercial tool misses.</li>
-        <li><b>Repeatable.</b> Scanning the same wafer twice gives a 4.7 nm RMS difference (r = 0.991).</li>
+        <li><b>Validated against a commercial mapper.</b> The maps agree (r = 0.947), and ours reaches 6 mm further towards the edge (Ø196 vs Ø184 mm), so it also captures damage at the very edge.</li>
+        <li><b>Repeatable.</b> Scanning the same wafer twice gives a 4.7 nm RMS difference (r = 0.991).</li>
       </ul>
     </div>
     <div class="side">
       <figure class="shot-one"><img src="assets/wmm-thickness-map.webp" alt="Mapping software showing a full-wafer thickness map as a colour contour plot, with wafer identifiers and values blurred" loading="lazy"><figcaption>A full-wafer thickness map. Wafer IDs and values blurred.</figcaption></figure>
       <div class="metrics">
         <div class="metric"><b>~7,700</b><span>spectra per wafer</span></div>
-        <div class="metric"><b>~20 min</b><span>full wafer, calibration included</span></div>
-        <div class="metric"><b>4.7 nm</b><span>repeatability</span></div>
-        <div class="metric"><b>Ø196 mm</b><span>coverage, vs Ø184 mm commercial</span></div>
+        <div class="metric"><b>~20 min</b><span>full wafer, calibration included</span></div>
+        <div class="metric"><b>4.7 nm</b><span>RMS repeatability</span></div>
+        <div class="metric"><b>Ø196 mm</b><span>coverage, vs Ø184 mm commercial</span></div>
       </div>
     </div>
   </article>
@@ -128,20 +129,20 @@
       <span class="cap">Software and systems</span>
       <span class="where">Porotech, Oct 2025 to now, in daily use</span>
       <h3>Poro CMMS: the maintenance system the whole site runs on</h3>
-      <p>Every machine on site needs planned maintenance, repairs, calibration and spare parts, and ISO 9001 wants a record of all of it. When I joined, that lived in Fiix with one user. I took Snipe-IT, an open-source IT asset register with little more than a hand-typed list of maintenance records, and over 13 months turned it into a full maintenance system. Engineers get their jobs from it, managers approve requests in it, and auditors read its history.</p>
+      <p>Every machine on site needs planned maintenance, repairs, calibration and spare parts, with records that stand up to ISO 9001. When I joined, those records sat in Fiix, with a single user. I took Snipe-IT, an open-source IT asset register whose maintenance support was a hand-entered list, and over 13 months developed it into a full maintenance management system covering work orders, planning, purchasing requests and stock.</p>
       <ul>
-        <li><b>Maintenance that plans itself.</b> Each asset has schedules that create work orders automatically, flag what is due or overdue, and show the coming months on a calendar and timeline. Parts used on a job come straight off stock.</li>
-        <li><b>The business side.</b> Requests go from manager approval to purchasing with notifications at each step, every delivery is booked in with cost and supplier, and our 3D-printed jigs live in a versioned parts register with bills of materials.</li>
-        <li><b>Run properly.</b> Docker on the company server, nightly backups, a REST API, history migrated from Fiix, and screens in English, Chinese and German. I’m also its heaviest user.</li>
+        <li><b>Automated planning.</b> Each asset has schedules that create work orders automatically, flag what is due or overdue, and show the coming months on a calendar and timeline. Parts used on a job are deducted from stock.</li>
+        <li><b>Requests, stock and parts.</b> Requests go from manager approval to purchasing with notifications at each step, every delivery is booked in with cost and supplier, and our 3D-printed jigs live in a versioned parts register with bills of materials.</li>
+        <li><b>Production deployment.</b> Runs in Docker on the company server with nightly backups and a REST API. I migrated the maintenance history from Fiix and support the interface in English, Chinese and German.</li>
       </ul>
     </div>
     <div class="side">
-      <h4>Snipe-IT out of the box, and now</h4>
+      <h4>Snipe-IT before and after</h4>
       <table class="ba">
         <thead><tr><th scope="col"><span class="skip">Aspect</span></th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Planning</th><td>None</td><td>Schedules that raise work orders by themselves</td></tr>
-          <tr><th scope="row">Work orders</th><td>Hand-typed records</td><td>Full lifecycle with photos, parts and time</td></tr>
+          <tr><th scope="row">Planning</th><td>None</td><td>Schedules that raise work orders automatically</td></tr>
+          <tr><th scope="row">Work orders</th><td>Hand-entered records</td><td>Full lifecycle with photos, parts and time</td></tr>
           <tr><th scope="row">Requests</th><td>None</td><td>Approval, purchasing and notifications</td></tr>
           <tr><th scope="row">Stock</th><td>Quantity edited by hand</td><td>Every delivery booked in</td></tr>
           <tr><th scope="row">Parts</th><td>Flat list</td><td>Versioned parts with bills of materials</td></tr>
@@ -151,7 +152,7 @@
       <div class="metrics">
         <div class="metric"><b>1,600+</b><span>work orders tracked</span></div>
         <div class="metric"><b>80+</b><span>maintenance and calibration plans</span></div>
-        <div class="metric"><b>~29,000</b><span>lines added, 181 commits</span></div>
+        <div class="metric"><b>~580</b><span>work orders a year</span></div>
         <div class="metric"><b>500+</b><span>work orders closed by me</span></div>
       </div>
     </div>
@@ -163,13 +164,13 @@
   <article id="ml" class="case dark">
     <div>
       <span class="cap">Modelling and software</span>
-      <span class="where">Porotech, 2025 to 2026, internal web tool</span>
-      <h3>Process ML: predict a wafer’s result before the run</h3>
-      <p>Our porous-GaN etch has about two dozen settings, and how a wafer turns out (etch time, porosity, the optical response of the mirror it makes) is only known after the run. I built a web tool, trained on our production history, that predicts those results from the settings, shows which settings drive them, and works backwards from a target to settings that should hit it.</p>
+      <span class="where">Porotech, 2026, internal web tool</span>
+      <h3>Process ML: predicting wafer results before the run</h3>
+      <p>Our porous-GaN etch has about two dozen settings, and how a wafer turns out (etch time, porosity, the optical response of the mirror it makes) is only known after the run. I built a web tool, trained on our production history, that predicts those results from the settings, shows which settings drive them, and works backwards from a target to recommended settings.</p>
       <ul>
         <li><b>Six tools in one app.</b> Single and batch prediction, a what-if explorer, an optimiser that searches for settings while holding known ones fixed, and training and model management so engineers can retrain on new data themselves.</li>
-        <li><b>Physics where the data runs out.</b> Etch time and porosity are trained with physical limits in the loss; the optical results start from a thin-film model of the mirror and the ML corrects what it misses. That keeps predictions sensible outside the training range.</li>
-        <li><b>Data it can trust.</b> Each wafer is weighted by how reliable its measurements are, and every prediction comes with a per-feature explanation.</li>
+        <li><b>Physics-informed.</b> Etch time and porosity are trained with physical limits in the loss; the optical results start from a thin-film model of the mirror and the ML model corrects the residual. This keeps predictions physically plausible outside the training range.</li>
+        <li><b>Weighted data, explainable results.</b> Each wafer is weighted by how reliable its measurements are, and every prediction comes with a per-feature explanation.</li>
       </ul>
     </div>
     <div class="side">
@@ -187,12 +188,12 @@
     <div>
       <span class="cap">Deployment and support</span>
       <span class="where">Novogene UK and Germany, 2022 to 2025</span>
-      <h3>NGS automation: take it live, qualify it, keep it running</h3>
-      <p>Novogene sequences DNA and RNA for research customers. Falcon is its own fully automated line: samples go from quality control through library preparation, library QC and pooling without a hand touching them. Falcon 2.0 fits 16 instruments into about 10 m² and runs around the clock, up to 384 samples a day. As the only automation engineer in Europe, I brought Falcon 2.0 live in Cambridge and Falcon 3.0 in Germany, and looked after the UK robot fleet.</p>
+      <h3>NGS automation: deployment, qualification and support</h3>
+      <p>Novogene sequences DNA and RNA for research customers. Falcon is its in-house automated line, taking samples from quality control through library preparation, library QC and pooling. Falcon 2.0 integrates 16 instruments in about 10 m² and processes up to 384 samples a day, around the clock. As the only automation engineer in Europe, I took Falcon 2.0 live in Cambridge and Falcon 3.0 in Germany, and maintained the UK robot fleet.</p>
       <ul>
         <li><b>Two lines taken live.</b> Installed and commissioned hardware, network and software, then trained the UK and German lab teams, more than 60 hours in total.</li>
         <li><b>Seven robots qualified.</b> IQ/OQ on three Tecan MagniFlex units and four PreciseFlex 400 arms (Tecan-certified, 2024). Wrote Biomek i7 methods and JANUS protocols.</li>
-        <li><b>24/7 support.</b> One of three engineers on a global rota with China and the US for 10+ systems, about 200 cases a year, down to component-level repair.</li>
+        <li><b>24/7 support.</b> One of three engineers on a global rota with China and the US for 10+ systems, resolving 200+ cases a year, down to component-level repair.</li>
         <li><b>Audit-ready.</b> Owned the UK lab’s equipment under ISO/IEC 17025 through UKAS and HTA audits, and built the site’s work-request system, still in use.</li>
       </ul>
     </div>
@@ -202,7 +203,7 @@
         <div class="metric"><b>2</b><span>sites taken live</span></div>
         <div class="metric"><b>7</b><span>robots through IQ/OQ</span></div>
         <div class="metric"><b>13</b><span>systems from 4 vendors maintained</span></div>
-        <div class="metric"><b>~200</b><span>support cases a year</span></div>
+        <div class="metric"><b>200+</b><span>support cases a year</span></div>
       </div>
     </div>
   </article>
@@ -210,20 +211,20 @@
   <article id="current" class="case">
     <div>
       <span class="cap">Electronics</span>
-      <span class="where">Porotech, 2026, in use</span>
+      <span class="where">Porotech, in use</span>
       <h3>Etch endpoint current monitor</h3>
-      <p>Our electrochemical etch is finished when the cell current drops away, so operators need to see that drop clearly and record it. I designed a pocket-sized meter for it: a Raspberry Pi Pico (RP2040) with an INA219 current sensor, my own firmware and a desktop app.</p>
+      <p>Our electrochemical etch is complete when the cell current decays, so operators need to see and record that point clearly. I designed a compact current meter for the job: a Raspberry Pi Pico (RP2040) with an INA219 current sensor, my own firmware and a desktop app.</p>
       <ul>
-        <li><b>Clean signal.</b> Averaging and calibration in firmware bring the noise down to about ±0.24 mA RMS.</li>
+        <li><b>Clean signal.</b> Averaging and calibration in firmware bring the noise down to about ±0.24 mA RMS.</li>
         <li><b>Live view.</b> Streams over USB, or over Wi-Fi through MQTT, to a real-time plotting app.</li>
-        <li><b>Easy to hand over.</b> Ships as a single-file installer that operators set up themselves.</li>
+        <li><b>Simple to deploy.</b> Ships as a single-file installer that operators can set up themselves.</li>
       </ul>
     </div>
     <div class="side">
       <figure class="shot-one"><img src="assets/pico-ammeter.webp" alt="Small black enclosure labelled PicoAmpMeter WiFi with red and black test leads and a USB cable" loading="lazy"><figcaption>The finished instrument</figcaption></figure>
       <div class="metrics">
-        <div class="metric"><b>0.1 mA</b><span>resolution</span></div>
-        <div class="metric"><b>±0.24 mA</b><span>RMS noise</span></div>
+        <div class="metric"><b>0.1 mA</b><span>resolution</span></div>
+        <div class="metric"><b>±0.24 mA</b><span>RMS noise</span></div>
       </div>
     </div>
   </article>
@@ -231,16 +232,16 @@
 
 <section id="experience" class="band" aria-labelledby="exp-h">
   <div class="wrap">
-    <div class="sec-head"><h2 id="exp-h">Experience</h2><p>Most recent first.</p></div>
+    <div class="sec-head"><h2 id="exp-h">Experience</h2></div>
     <div class="roles">
       <div class="role">
         <div><h3>Equipment Engineer</h3><div class="org">Porotech, Cambridge</div><div class="when">Sept 2025 to now</div><p class="ctx">GaN-on-Si microLED fab, ISO 9001</p></div>
         <ul>
-          <li><b>Facility and equipment owner.</b> Site owner for the facility and the process equipment fleet: preventive maintenance and scheduling, daily facility checks, the site CMMS, assets and spare parts, with a focus on utilisation and up-time.</li>
+          <li><b>Facility and equipment owner.</b> Site owner for the facility and the process equipment fleet: preventive maintenance and scheduling, daily facility checks, the site CMMS, assets and spare parts, with a focus on utilisation and uptime.</li>
           <li><b>Troubleshooting and repair.</b> The site’s in-house field service engineer: first-line fault finding and repair of process equipment and facility systems, escalating to external suppliers only when a fix is beyond in-house capability, and tracking every issue to closure in the CMMS.</li>
           <li><b>Calibration control.</b> Schedule and track equipment calibration across the site and maintain the calibration procedure, keeping records audit-ready.</li>
-          <li><b>Operations Duty Lead.</b> Selected as the first of three rotating Operations Duty Leads when the operations manager role was removed, and have run site operations through the whole pilot. Take day-to-day operational decisions with the other leads, coordinate process engineers and technicians, drafted the ODL procedure (stop-work authority, decision log, handover rules) and the leave process, and write close-out reports for senior management.</li>
-          <li><b>Projects.</b> Rebuilt the AutoOM wafer measurement microscope, built the asset and CMMS platform, an etch endpoint current monitor and a physics-informed process model (see above).</li>
+          <li><b>Operations Duty Lead.</b> Selected as the first of three rotating Operations Duty Leads. Take day-to-day operational decisions, coordinate process engineers and technicians, and write close-out reports for senior management. Drafted the ODL procedure (stop-work authority, decision log, handover rules) and the leave process.</li>
+          <li><b>Projects.</b> Rebuilt the AutoOM wafer measurement microscope, developed the site CMMS, and built an etch endpoint current monitor and a physics-informed process model (see above).</li>
           <li><b>Safety.</b> Fire Marshal Lead for the site and certified forklift operator (RTITB).</li>
         </ul>
       </div>
@@ -252,7 +253,7 @@
           <li><b>Multi-site deployment.</b> Led installation, commissioning and go-live of the Falcon 2.0 and 3.0 automation platforms at the UK and German sites, as the only automation engineer in Europe.</li>
           <li><b>24/7 technical support.</b> One of three engineers on a 24/7 global rotation supporting 10+ automated systems, resolving 200+ cases a year through structured triage, remote diagnosis and on-site fault finding.</li>
           <li><b>Suppliers and procurement.</b> First point of responsibility for service contracts, warranties and calibration scheduling across the European sites, and owned maintenance and repair procurement end to end, from quotation to purchase order to invoice.</li>
-          <li><b>Work order system.</b> Built a work-request system for a site that had none, giving every request a clear intake, owner and tracking. Still in use.</li>
+          <li><b>Work-request system.</b> Built a work-request system for a site that had none, giving every request a clear intake, owner and status. Still in use.</li>
           <li><b>Training.</b> 60+ hours of hands-on training, and the sole automation trainer for the UK and German lines. Trained the German site’s QA team in equipment management, measurement traceability and facility management for its ISO 14001 application.</li>
           <li><b>Audit and documentation.</b> Equipment-side auditee in ISO and HTA audits and an externally trained internal auditor. Wrote the site’s ISO/IEC 17025 equipment management procedures, record templates and SOPs.</li>
         </ul>
@@ -273,10 +274,10 @@
 <section id="toolkit" class="wrap" aria-labelledby="tool-h">
   <div class="sec-head"><h2 id="tool-h">Toolkit</h2></div>
   <div class="skills">
-    <div><h4>Equipment</h4><p>Preventive maintenance, calibration and traceability, IQ/OQ, fault finding, facilities, ISO 17025 and ISO 9001</p></div>
+    <div><h4>Equipment</h4><p>Preventive maintenance, calibration and traceability, IQ/OQ, fault finding, facilities, ISO/IEC 17025 and ISO 9001</p></div>
     <div><h4>Automation</h4><p>Tecan, Beckman Biomek i7, PerkinElmer JANUS, PreciseFlex arms, ROS, stepper and motion control, RP2040, Arduino, STM32</p></div>
-    <div><h4>Software</h4><p>Python, SQL and PostgreSQL, Java, C, operator GUIs, MQTT, CMMS and asset systems, scikit-learn and XGBoost</p></div>
-    <div><h4>Running things</h4><p>PMP, internal audits, procurement from quote to invoice, training, daily operations</p></div>
+    <div><h4>Software</h4><p>Python, SQL and PostgreSQL, Java, C, operator GUIs, MQTT, CMMS and asset systems, scikit-learn, XGBoost, Docker</p></div>
+    <div><h4>Operations</h4><p>Project management (PMP), daily operations, internal audits, procurement from quote to invoice, training</p></div>
   </div>
 </section>
 
