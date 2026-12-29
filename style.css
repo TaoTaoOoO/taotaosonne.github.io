@@ -460,4 +460,31 @@ footer .wrap{padding-block:1.75rem;display:flex;justify-content:space-between;ga
   .gallery figure{margin-bottom:.6rem}
   .toon .gallery figcaption{font-size:.8rem;padding:.4rem .5rem}
 }
+/* photos: open large, and the folded second half */
+.gallery a{display:block;cursor:zoom-in;overflow:hidden}
+.gallery a:focus-visible{outline-offset:-4px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.gallery a img{transition:transform .35s ease}.gallery a:hover img{transform:scale(1.03)}}
+.more-photos summary{display:table;margin:.75rem auto 0;padding:.6rem 1.3rem;list-style:none;cursor:pointer;border:var(--ink-line);border-radius:999px;background:var(--aurora);color:var(--night);font-weight:700}
+.more-photos summary::-webkit-details-marker{display:none}
+.more-photos summary:hover{background:#6be0b5}
+.more-photos[open] summary{margin-bottom:1.5rem;background:var(--paper)}
+.more-photos:not([open]) .open,.more-photos[open] .shut{display:none}
+.viewer{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent}
+.viewer[open]{display:grid;place-items:center}
+.viewer::backdrop{background:rgba(9,24,21,.93)}
+.viewer figure{margin:0;border:4px solid var(--snow);border-radius:8px;overflow:hidden;background:var(--paper)}
+.viewer img{display:block;width:min(100vw - 9rem,(100dvh - 8rem)*var(--r),var(--max));height:auto}
+.viewer figcaption{width:0;min-width:100%;display:flex;justify-content:space-between;gap:1rem;padding:.6rem .9rem;border-top:3px solid var(--night);font-weight:600;color:var(--ink)}
+.viewer small{color:var(--muted);font-weight:500;white-space:nowrap}
+.viewer button{position:fixed;width:3rem;height:3rem;padding:0;border:3px solid var(--night);border-radius:50%;background:var(--snow);color:var(--night);font:700 1.6rem/1 var(--sans);cursor:pointer}
+.viewer button:hover{background:var(--aurora)}
+.v-prev{left:1rem;top:calc(50% - 1.5rem)}
+.v-next{right:1rem;top:calc(50% - 1.5rem)}
+.v-close{right:1rem;top:1rem}
+@media (max-width:52rem){
+  .viewer img{width:min(100vw - 1.5rem,(100dvh - 12rem)*var(--r))}
+  .v-prev,.v-next{top:auto;bottom:1rem}
+  .v-prev{left:calc(50% - 3.6rem)}
+  .v-next{right:calc(50% - 3.6rem)}
+}
 /* end toon */
