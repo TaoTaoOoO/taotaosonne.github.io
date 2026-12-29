@@ -400,7 +400,6 @@ footer .wrap{padding-block:1.75rem;display:flex;justify-content:space-between;ga
   .places-map text{font-size:26px}
 }
 .shots.one img.crop{max-height:19rem;object-fit:cover;object-position:top}
-.sec-head .pride{width:1.8rem;height:1.2rem;border-radius:4px;box-shadow:0 1px 3px rgba(14,38,34,.25);flex:none;align-self:center;margin:0 auto 0 -1.1rem}
 
 /* toon skin: carries the comic's ink lines and the bear through Home and Life. Work stays plain. */
 .toon{--ink-line:3px solid var(--night)}
@@ -437,6 +436,12 @@ footer .wrap{padding-block:1.75rem;display:flex;justify-content:space-between;ga
 .contact-intro .guide{margin-top:1.75rem;flex-direction:row-reverse;justify-content:flex-end}
 .contact-intro .guide .talk::after{right:auto;left:-8px;border-width:0 0 2.5px 2.5px}
 .contact-intro .guide img{height:8.5rem}
+.toon .place-list{grid-template-columns:repeat(5,minmax(0,1fr))}
+.guide.beside{flex-direction:row-reverse;margin-right:auto}
+.guide.beside img{height:8.2rem}
+.guide.beside .talk{margin-top:2.6rem;max-width:none}
+.guide.beside .talk::after{right:auto;left:-8px;border-width:0 0 2.5px 2.5px}
+@media (max-width:64rem){.toon .place-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:52.01rem) and (max-width:72rem){.hero-photo .guide{flex-direction:column-reverse;align-items:center;right:auto;left:-3.5rem;gap:.3rem;bottom:-4.2rem}.hero-photo .guide .talk{max-width:none}.hero-photo .guide .talk::after{right:calc(50% - 6px);top:-8px;border-width:2.5px 0 0 2.5px}}
 @media (max-width:52rem){
   .guide img{height:6.2rem}
@@ -450,6 +455,7 @@ footer .wrap{padding-block:1.75rem;display:flex;justify-content:space-between;ga
   .hero-side{justify-items:start}
 }
 @media (max-width:36rem){
+  .toon .place-list{grid-template-columns:minmax(0,1fr)}
   .gallery{columns:2;column-gap:.6rem}
   .gallery figure{margin-bottom:.6rem}
   .toon .gallery figcaption{font-size:.8rem;padding:.4rem .5rem}
