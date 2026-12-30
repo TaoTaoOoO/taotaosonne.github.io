@@ -222,12 +222,12 @@ h4{font-size:1rem;margin:0 0 .25rem}
 .facts li{padding:.9rem 1rem;border-radius:10px;background:var(--paper);box-shadow:var(--shadow)}
 .facts .k{display:block;color:var(--muted);font-size:.82rem;font-weight:600;margin-bottom:.15rem}
 
-/* journey comic: rows of three panels, widths follow the drawings (each row adds up to 1080) */
+/* journey comic: rows of three panels, widths follow the drawings (a row adds up to 1080, or says its own total in --r) */
 .swipe{display:none}
 @keyframes nudge{0%,100%{transform:none}30%{transform:translateX(-3.2rem)}55%{transform:none}75%{transform:translateX(-1.6rem)}}
 @media (prefers-reduced-motion:no-preference){.comic.nudge li{animation:nudge 1.5s ease-in-out}}
 .comic{--g:.75rem;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--g)}
-.comic li{width:calc((100% - 2*var(--g))*var(--w)/1080 - .02px);display:flex;flex-direction:column;border:3px solid var(--line);border-radius:6px;background:var(--paper);overflow:hidden;box-shadow:var(--shadow)}
+.comic li{width:calc((100% - 2*var(--g))*var(--w)/var(--r,1080) - .02px);display:flex;flex-direction:column;border:3px solid var(--line);border-radius:6px;background:var(--paper);overflow:hidden;box-shadow:var(--shadow)}
 .comic .cap-box{margin:0;padding:.5rem .7rem;flex:1;font-size:.9rem;line-height:1.35;border-bottom:3px solid var(--line)}
 .comic .cap-box time,.comic .cap-box b{font-stretch:118%;font-weight:800;color:var(--pine);margin-right:.25rem}
 .comic .art{position:relative}
