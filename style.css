@@ -483,7 +483,7 @@ footer .wrap{padding-block:1.75rem;display:flex;justify-content:space-between;ga
 .hero-photo .guide{position:absolute;right:calc(100% - 3.2rem);bottom:-1.4rem;width:max-content}
 .hero-photo .guide{align-items:flex-end}
 .toon .hero-photo .guide .talk{max-width:none;margin-bottom:.1rem;padding:.7rem 1.2rem;line-height:1.4}
-.talk .brk{display:none}
+@media (min-width:52.01rem) and (max-width:72rem){.talk .brk{display:none}}
 @media (min-width:72.01rem){.talk .brk{display:inline}.toon .hero{padding-top:2.5rem}.toon .hero>div:first-child{padding-bottom:4rem}}
 .hero-photo .guide .talk::after{top:.7rem}
 .toon .hero-photo .guide img{width:auto;height:12.7rem;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
