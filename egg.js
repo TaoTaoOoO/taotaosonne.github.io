@@ -4,13 +4,19 @@
   const pen = document.createElement('canvas').getContext('2d');
   pen.font = '40px sans-serif';
   const known = pen.measureText(polar).width < pen.measureText('\u{1F43B}').width * 1.4;
-  const bear = known ? '<div class="egg-bear" aria-hidden="true">' + polar + '</div>' : drawn;
+  const bear = known ? polar : drawn;
+  // snow: each flake gets its own place, size, speed, drift and head start
+  const rnd = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
+  const snow = Array.from({ length: 34 }, () => {
+    const t = rnd(4, 9);
+    return `<i style="left:${rnd(-4, 100)}%;--s:${rnd(3, 8)}px;--d:${rnd(-26, 34)}px;--o:${rnd(.35, .95)};animation-duration:${t}s;animation-delay:-${rnd(0, t)}s"></i>`;
+  }).join('');
   const btn = document.querySelector('.egg');
   if (btn) {
     const dlg = document.createElement('dialog');
     dlg.className = 'egg-dialog';
     dlg.setAttribute('aria-label', 'A small surprise');
-    dlg.innerHTML = bear + '<p class="egg-line">Built with love, from somewhere cold ❄</p><p class="egg-sub">taotaosonne.co.uk, by Tao Sun</p><button type="button" class="btn solid egg-close">Close</button>';
+    dlg.innerHTML = '<div class="egg-snow" aria-hidden="true">' + snow + '</div><div class="egg-bear" aria-hidden="true">' + bear + '</div><p class="egg-line">Built with love, from somewhere cold ❄</p><p class="egg-sub">taotaosonne.co.uk, by Tao Sun</p><button type="button" class="btn solid egg-close">Close</button>';
     document.body.appendChild(dlg);
     btn.addEventListener('click', () => { try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } });
     dlg.querySelector('.egg-close').addEventListener('click', () => dlg.close());

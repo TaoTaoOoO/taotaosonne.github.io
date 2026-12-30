@@ -82,7 +82,18 @@ p{text-wrap:pretty}
 .egg-dialog{border:1px solid rgba(243,245,242,.2);border-radius:18px;background:#0E2622;color:#F3F5F2;padding:2rem 2.25rem;text-align:center;max-width:27rem;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
 .egg-dialog::backdrop{background:rgba(14,38,34,.6);backdrop-filter:blur(3px)}
 .egg-dialog svg{display:block;margin:0 auto 1rem}
-.egg-bear{font-size:5.5rem;line-height:1.1;margin:0 0 .75rem}
+.egg-dialog{overflow:hidden}
+.egg-dialog>*{position:relative}
+.egg-bear{width:max-content;margin:0 auto .75rem;font-size:5.5rem;line-height:1.1;transform-origin:50% 88%}
+.egg-dialog>.egg-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.egg-snow i{position:absolute;top:-12px;width:var(--s);height:var(--s);border-radius:50%;background:#F3F5F2;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .egg-snow i{animation:snowfall linear infinite}
+  .egg-bear{animation:bearbop 3.6s ease-in-out infinite}
+  @keyframes snowfall{0%{opacity:0;transform:none}8%{opacity:var(--o)}50%{transform:translate(var(--d),11rem)}90%{opacity:var(--o)}100%{opacity:0;transform:translate(0,22rem)}}
+  /* sway left and right, a small hop, then a quick shake to get the snow off */
+  @keyframes bearbop{0%,100%{transform:none}10%{transform:rotate(-13deg)}24%{transform:rotate(13deg)}38%{transform:rotate(-13deg)}52%{transform:rotate(11deg)}62%{transform:none}67%{transform:translateY(-.09em) scale(1.04)}72%{transform:none}77%{transform:rotate(-7deg)}81%{transform:rotate(7deg)}85%{transform:rotate(-6deg)}89%{transform:rotate(5deg)}93%{transform:rotate(-2deg)}}
+}
 .egg-line{margin:0;font-size:1.1rem;color:#7FD6E8}
 .egg-sub{margin:.35rem 0 1.25rem;font-size:.88rem;color:var(--on-dark-muted)}
 .egg-close{cursor:pointer;font:inherit;font-weight:600}
